@@ -7,6 +7,7 @@ export function setupSwagger(app: INestApplication): void {
     .setDescription('API de solicitação e análise de crédito')
     .setVersion('1.0')
     .addBearerAuth()
+    .addSecurityRequirements('bearer')
     .build();
 
   SwaggerModule.setup('docs', app, () =>

@@ -3,6 +3,7 @@ import { ApiTags } from '@nestjs/swagger';
 import { Perfil } from '../domain/perfil.js';
 import { UsuariosService } from '../application/usuarios.service.js';
 import { AtualizarClienteDto, CriarClienteDto } from './dto/usuario.dto.js';
+import { Public } from '../../auth/presentation/decorators/public.decorator.js';
 
 // TODO: proteger com autenticação e perfil antes de publicar
 @ApiTags('clientes')
@@ -11,6 +12,7 @@ import { AtualizarClienteDto, CriarClienteDto } from './dto/usuario.dto.js';
 export class ClientesController {
   constructor(private readonly usuarios: UsuariosService) {}
 
+  @Public()
   @Post()
   criar(@Body() dto: CriarClienteDto) {
     return this.usuarios.criarCliente(dto);
