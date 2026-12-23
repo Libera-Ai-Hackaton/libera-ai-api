@@ -3,20 +3,43 @@ import type { INestApplication } from '@nestjs/common';
 import request from 'supertest';
 import { PrismaService } from '../../src/shared/infrastructure/prisma/prisma.service.js';
 import { createTestApp } from '../support/create-test-app.js';
+import * as argon2 from 'argon2';
 
 const DOMINIO = '@e2e.test';
 const CPF = '52998224725';
 
 describe('API (e2e)', () => {
-  let app: INestApplication;
-  let prisma: PrismaService;
-  const http = () => request(app.getHttpServer());
-  const limpar = () => prisma.usuario.deleteMany({ where: { email: { endsWith: DOMINIO } } });
+
+  const ADMIN = 'admin@admin-e2e.test'; // outro domínio: o limpar() não apaga
+  let token: string;
+  const http = () =>
+    request.agent(app.getHttpServer()).set('Authorization', `Bearer ${token}`);
 
   beforeAll(async () => {
     app = await createTestApp();
     prisma = app.get(PrismaService);
+
+    await prisma.usuario.deleteMany({ where: { email: ADMIN } });
+    await prisma.usuario.create({
+      data: { nome: 'Admin', email: ADMIN, senhaHash: await argon2.hash('senha1234'), perfil: 'ADMIN' },
+    });
+    const { body } = await request(app.getHttpServer())
+      .post('/auth/login')
+      .send({ email: ADMIN, senha: 'senha1234' })
+      .expect(200);
+    token = body.accessToken;
   });
+
+  afterAll(async () => {
+    if (!app) return;
+    await limpar();
+    await prisma.usuario.deleteMany({ where: { email: ADMIN } });
+    await app.close();
+  });
+
+  let app: INestApplication;
+  let prisma: PrismaService;
+  const limpar = () => prisma.usuario.deleteMany({ where: { email: { endsWith: DOMINIO } } });
 
   beforeEach(async () => {
     await limpar();
