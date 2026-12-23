@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model modalidades
- * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * This table contains check constraints and requires additional setup for migrations.
  */
 export type modalidadesModel = runtime.Types.Result.DefaultSelection<Prisma.$modalidadesPayload>
 

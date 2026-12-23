@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model solicitacoes
- * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * This table contains check constraints and requires additional setup for migrations.
  */
 export type solicitacoesModel = runtime.Types.Result.DefaultSelection<Prisma.$solicitacoesPayload>
 
@@ -317,8 +317,8 @@ export type solicitacoesWhereInput = {
   historico_status?: Prisma.Historico_statusListRelationFilter
   pendencias?: Prisma.PendenciasListRelationFilter
   propostas?: Prisma.XOR<Prisma.PropostasNullableScalarRelationFilter, Prisma.propostasWhereInput> | null
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.XOR<Prisma.UsuariosNullableScalarRelationFilter, Prisma.usuariosWhereInput> | null
-  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.XOR<Prisma.UsuariosScalarRelationFilter, Prisma.usuariosWhereInput>
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
+  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
   modalidades?: Prisma.XOR<Prisma.ModalidadesScalarRelationFilter, Prisma.modalidadesWhereInput>
 }
 
@@ -343,8 +343,8 @@ export type solicitacoesOrderByWithRelationInput = {
   historico_status?: Prisma.historico_statusOrderByRelationAggregateInput
   pendencias?: Prisma.pendenciasOrderByRelationAggregateInput
   propostas?: Prisma.propostasOrderByWithRelationInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosOrderByWithRelationInput
-  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.usuariosOrderByWithRelationInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioOrderByWithRelationInput
+  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.UsuarioOrderByWithRelationInput
   modalidades?: Prisma.modalidadesOrderByWithRelationInput
 }
 
@@ -372,8 +372,8 @@ export type solicitacoesWhereUniqueInput = Prisma.AtLeast<{
   historico_status?: Prisma.Historico_statusListRelationFilter
   pendencias?: Prisma.PendenciasListRelationFilter
   propostas?: Prisma.XOR<Prisma.PropostasNullableScalarRelationFilter, Prisma.propostasWhereInput> | null
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.XOR<Prisma.UsuariosNullableScalarRelationFilter, Prisma.usuariosWhereInput> | null
-  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.XOR<Prisma.UsuariosScalarRelationFilter, Prisma.usuariosWhereInput>
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
+  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
   modalidades?: Prisma.XOR<Prisma.ModalidadesScalarRelationFilter, Prisma.modalidadesWhereInput>
 }, "id">
 
@@ -439,8 +439,8 @@ export type solicitacoesCreateInput = {
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutSolicitacoesInput
   propostas?: Prisma.propostasCreateNestedOneWithoutSolicitacoesInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosInput
-  usuarios_solicitacoes_cliente_idTousuarios: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_cliente_idTousuariosInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesAnalistaInput
+  usuarios_solicitacoes_cliente_idTousuarios: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesClienteInput
   modalidades: Prisma.modalidadesCreateNestedOneWithoutSolicitacoesInput
 }
 
@@ -485,8 +485,8 @@ export type solicitacoesUpdateInput = {
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutSolicitacoesNestedInput
   propostas?: Prisma.propostasUpdateOneWithoutSolicitacoesNestedInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosUpdateOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosNestedInput
-  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.usuariosUpdateOneRequiredWithoutSolicitacoes_solicitacoes_cliente_idTousuariosNestedInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioUpdateOneWithoutSolicitacoesAnalistaNestedInput
+  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.UsuarioUpdateOneRequiredWithoutSolicitacoesClienteNestedInput
   modalidades?: Prisma.modalidadesUpdateOneRequiredWithoutSolicitacoesNestedInput
 }
 
@@ -866,8 +866,8 @@ export type solicitacoesCreateWithoutComentariosInput = {
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutSolicitacoesInput
   propostas?: Prisma.propostasCreateNestedOneWithoutSolicitacoesInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosInput
-  usuarios_solicitacoes_cliente_idTousuarios: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_cliente_idTousuariosInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesAnalistaInput
+  usuarios_solicitacoes_cliente_idTousuarios: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesClienteInput
   modalidades: Prisma.modalidadesCreateNestedOneWithoutSolicitacoesInput
 }
 
@@ -926,8 +926,8 @@ export type solicitacoesUpdateWithoutComentariosInput = {
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutSolicitacoesNestedInput
   propostas?: Prisma.propostasUpdateOneWithoutSolicitacoesNestedInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosUpdateOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosNestedInput
-  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.usuariosUpdateOneRequiredWithoutSolicitacoes_solicitacoes_cliente_idTousuariosNestedInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioUpdateOneWithoutSolicitacoesAnalistaNestedInput
+  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.UsuarioUpdateOneRequiredWithoutSolicitacoesClienteNestedInput
   modalidades?: Prisma.modalidadesUpdateOneRequiredWithoutSolicitacoesNestedInput
 }
 
@@ -970,8 +970,8 @@ export type solicitacoesCreateWithoutDocumentosInput = {
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutSolicitacoesInput
   propostas?: Prisma.propostasCreateNestedOneWithoutSolicitacoesInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosInput
-  usuarios_solicitacoes_cliente_idTousuarios: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_cliente_idTousuariosInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesAnalistaInput
+  usuarios_solicitacoes_cliente_idTousuarios: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesClienteInput
   modalidades: Prisma.modalidadesCreateNestedOneWithoutSolicitacoesInput
 }
 
@@ -1030,8 +1030,8 @@ export type solicitacoesUpdateWithoutDocumentosInput = {
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutSolicitacoesNestedInput
   propostas?: Prisma.propostasUpdateOneWithoutSolicitacoesNestedInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosUpdateOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosNestedInput
-  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.usuariosUpdateOneRequiredWithoutSolicitacoes_solicitacoes_cliente_idTousuariosNestedInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioUpdateOneWithoutSolicitacoesAnalistaNestedInput
+  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.UsuarioUpdateOneRequiredWithoutSolicitacoesClienteNestedInput
   modalidades?: Prisma.modalidadesUpdateOneRequiredWithoutSolicitacoesNestedInput
 }
 
@@ -1074,8 +1074,8 @@ export type solicitacoesCreateWithoutHistorico_statusInput = {
   documentos?: Prisma.documentosCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutSolicitacoesInput
   propostas?: Prisma.propostasCreateNestedOneWithoutSolicitacoesInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosInput
-  usuarios_solicitacoes_cliente_idTousuarios: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_cliente_idTousuariosInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesAnalistaInput
+  usuarios_solicitacoes_cliente_idTousuarios: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesClienteInput
   modalidades: Prisma.modalidadesCreateNestedOneWithoutSolicitacoesInput
 }
 
@@ -1134,8 +1134,8 @@ export type solicitacoesUpdateWithoutHistorico_statusInput = {
   documentos?: Prisma.documentosUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutSolicitacoesNestedInput
   propostas?: Prisma.propostasUpdateOneWithoutSolicitacoesNestedInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosUpdateOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosNestedInput
-  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.usuariosUpdateOneRequiredWithoutSolicitacoes_solicitacoes_cliente_idTousuariosNestedInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioUpdateOneWithoutSolicitacoesAnalistaNestedInput
+  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.UsuarioUpdateOneRequiredWithoutSolicitacoesClienteNestedInput
   modalidades?: Prisma.modalidadesUpdateOneRequiredWithoutSolicitacoesNestedInput
 }
 
@@ -1179,8 +1179,8 @@ export type solicitacoesCreateWithoutModalidadesInput = {
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutSolicitacoesInput
   propostas?: Prisma.propostasCreateNestedOneWithoutSolicitacoesInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosInput
-  usuarios_solicitacoes_cliente_idTousuarios: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_cliente_idTousuariosInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesAnalistaInput
+  usuarios_solicitacoes_cliente_idTousuarios: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesClienteInput
 }
 
 export type solicitacoesUncheckedCreateWithoutModalidadesInput = {
@@ -1269,8 +1269,8 @@ export type solicitacoesCreateWithoutPendenciasInput = {
   documentos?: Prisma.documentosCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
   propostas?: Prisma.propostasCreateNestedOneWithoutSolicitacoesInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosInput
-  usuarios_solicitacoes_cliente_idTousuarios: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_cliente_idTousuariosInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesAnalistaInput
+  usuarios_solicitacoes_cliente_idTousuarios: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesClienteInput
   modalidades: Prisma.modalidadesCreateNestedOneWithoutSolicitacoesInput
 }
 
@@ -1329,8 +1329,8 @@ export type solicitacoesUpdateWithoutPendenciasInput = {
   documentos?: Prisma.documentosUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
   propostas?: Prisma.propostasUpdateOneWithoutSolicitacoesNestedInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosUpdateOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosNestedInput
-  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.usuariosUpdateOneRequiredWithoutSolicitacoes_solicitacoes_cliente_idTousuariosNestedInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioUpdateOneWithoutSolicitacoesAnalistaNestedInput
+  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.UsuarioUpdateOneRequiredWithoutSolicitacoesClienteNestedInput
   modalidades?: Prisma.modalidadesUpdateOneRequiredWithoutSolicitacoesNestedInput
 }
 
@@ -1373,8 +1373,8 @@ export type solicitacoesCreateWithoutPropostasInput = {
   documentos?: Prisma.documentosCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutSolicitacoesInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosInput
-  usuarios_solicitacoes_cliente_idTousuarios: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_cliente_idTousuariosInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesAnalistaInput
+  usuarios_solicitacoes_cliente_idTousuarios: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesClienteInput
   modalidades: Prisma.modalidadesCreateNestedOneWithoutSolicitacoesInput
 }
 
@@ -1433,8 +1433,8 @@ export type solicitacoesUpdateWithoutPropostasInput = {
   documentos?: Prisma.documentosUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutSolicitacoesNestedInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosUpdateOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosNestedInput
-  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.usuariosUpdateOneRequiredWithoutSolicitacoes_solicitacoes_cliente_idTousuariosNestedInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioUpdateOneWithoutSolicitacoesAnalistaNestedInput
+  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.UsuarioUpdateOneRequiredWithoutSolicitacoesClienteNestedInput
   modalidades?: Prisma.modalidadesUpdateOneRequiredWithoutSolicitacoesNestedInput
 }
 
@@ -1478,7 +1478,7 @@ export type solicitacoesCreateWithoutUsuarios_solicitacoes_analista_idTousuarios
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutSolicitacoesInput
   propostas?: Prisma.propostasCreateNestedOneWithoutSolicitacoesInput
-  usuarios_solicitacoes_cliente_idTousuarios: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_cliente_idTousuariosInput
+  usuarios_solicitacoes_cliente_idTousuarios: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesClienteInput
   modalidades: Prisma.modalidadesCreateNestedOneWithoutSolicitacoesInput
 }
 
@@ -1532,7 +1532,7 @@ export type solicitacoesCreateWithoutUsuarios_solicitacoes_cliente_idTousuariosI
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutSolicitacoesInput
   propostas?: Prisma.propostasCreateNestedOneWithoutSolicitacoesInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosCreateNestedOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioCreateNestedOneWithoutSolicitacoesAnalistaInput
   modalidades: Prisma.modalidadesCreateNestedOneWithoutSolicitacoesInput
 }
 
@@ -1635,8 +1635,8 @@ export type solicitacoesUpdateWithoutModalidadesInput = {
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutSolicitacoesNestedInput
   propostas?: Prisma.propostasUpdateOneWithoutSolicitacoesNestedInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosUpdateOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosNestedInput
-  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.usuariosUpdateOneRequiredWithoutSolicitacoes_solicitacoes_cliente_idTousuariosNestedInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioUpdateOneWithoutSolicitacoesAnalistaNestedInput
+  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.UsuarioUpdateOneRequiredWithoutSolicitacoesClienteNestedInput
 }
 
 export type solicitacoesUncheckedUpdateWithoutModalidadesInput = {
@@ -1730,7 +1730,7 @@ export type solicitacoesUpdateWithoutUsuarios_solicitacoes_analista_idTousuarios
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutSolicitacoesNestedInput
   propostas?: Prisma.propostasUpdateOneWithoutSolicitacoesNestedInput
-  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.usuariosUpdateOneRequiredWithoutSolicitacoes_solicitacoes_cliente_idTousuariosNestedInput
+  usuarios_solicitacoes_cliente_idTousuarios?: Prisma.UsuarioUpdateOneRequiredWithoutSolicitacoesClienteNestedInput
   modalidades?: Prisma.modalidadesUpdateOneRequiredWithoutSolicitacoesNestedInput
 }
 
@@ -1791,7 +1791,7 @@ export type solicitacoesUpdateWithoutUsuarios_solicitacoes_cliente_idTousuariosI
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutSolicitacoesNestedInput
   propostas?: Prisma.propostasUpdateOneWithoutSolicitacoesNestedInput
-  usuarios_solicitacoes_analista_idTousuarios?: Prisma.usuariosUpdateOneWithoutSolicitacoes_solicitacoes_analista_idTousuariosNestedInput
+  usuarios_solicitacoes_analista_idTousuarios?: Prisma.UsuarioUpdateOneWithoutSolicitacoesAnalistaNestedInput
   modalidades?: Prisma.modalidadesUpdateOneRequiredWithoutSolicitacoesNestedInput
 }
 
@@ -1914,7 +1914,7 @@ export type solicitacoesSelect<ExtArgs extends runtime.Types.Extensions.Internal
   pendencias?: boolean | Prisma.solicitacoes$pendenciasArgs<ExtArgs>
   propostas?: boolean | Prisma.solicitacoes$propostasArgs<ExtArgs>
   usuarios_solicitacoes_analista_idTousuarios?: boolean | Prisma.solicitacoes$usuarios_solicitacoes_analista_idTousuariosArgs<ExtArgs>
-  usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   modalidades?: boolean | Prisma.modalidadesDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.SolicitacoesCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["solicitacoes"]>
@@ -1936,7 +1936,7 @@ export type solicitacoesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   solicitado_em?: boolean
   atualizado_em?: boolean
   usuarios_solicitacoes_analista_idTousuarios?: boolean | Prisma.solicitacoes$usuarios_solicitacoes_analista_idTousuariosArgs<ExtArgs>
-  usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   modalidades?: boolean | Prisma.modalidadesDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["solicitacoes"]>
 
@@ -1957,7 +1957,7 @@ export type solicitacoesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   solicitado_em?: boolean
   atualizado_em?: boolean
   usuarios_solicitacoes_analista_idTousuarios?: boolean | Prisma.solicitacoes$usuarios_solicitacoes_analista_idTousuariosArgs<ExtArgs>
-  usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   modalidades?: boolean | Prisma.modalidadesDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["solicitacoes"]>
 
@@ -1987,18 +1987,18 @@ export type solicitacoesInclude<ExtArgs extends runtime.Types.Extensions.Interna
   pendencias?: boolean | Prisma.solicitacoes$pendenciasArgs<ExtArgs>
   propostas?: boolean | Prisma.solicitacoes$propostasArgs<ExtArgs>
   usuarios_solicitacoes_analista_idTousuarios?: boolean | Prisma.solicitacoes$usuarios_solicitacoes_analista_idTousuariosArgs<ExtArgs>
-  usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   modalidades?: boolean | Prisma.modalidadesDefaultArgs<ExtArgs>
   _count?: boolean | Prisma.SolicitacoesCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type solicitacoesIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   usuarios_solicitacoes_analista_idTousuarios?: boolean | Prisma.solicitacoes$usuarios_solicitacoes_analista_idTousuariosArgs<ExtArgs>
-  usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   modalidades?: boolean | Prisma.modalidadesDefaultArgs<ExtArgs>
 }
 export type solicitacoesIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   usuarios_solicitacoes_analista_idTousuarios?: boolean | Prisma.solicitacoes$usuarios_solicitacoes_analista_idTousuariosArgs<ExtArgs>
-  usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   modalidades?: boolean | Prisma.modalidadesDefaultArgs<ExtArgs>
 }
 
@@ -2010,8 +2010,8 @@ export type $solicitacoesPayload<ExtArgs extends runtime.Types.Extensions.Intern
     historico_status: Prisma.$historico_statusPayload<ExtArgs>[]
     pendencias: Prisma.$pendenciasPayload<ExtArgs>[]
     propostas: Prisma.$propostasPayload<ExtArgs> | null
-    usuarios_solicitacoes_analista_idTousuarios: Prisma.$usuariosPayload<ExtArgs> | null
-    usuarios_solicitacoes_cliente_idTousuarios: Prisma.$usuariosPayload<ExtArgs>
+    usuarios_solicitacoes_analista_idTousuarios: Prisma.$UsuarioPayload<ExtArgs> | null
+    usuarios_solicitacoes_cliente_idTousuarios: Prisma.$UsuarioPayload<ExtArgs>
     modalidades: Prisma.$modalidadesPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -2429,8 +2429,8 @@ export interface Prisma__solicitacoesClient<T, Null = never, ExtArgs extends run
   historico_status<T extends Prisma.solicitacoes$historico_statusArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.solicitacoes$historico_statusArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$historico_statusPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   pendencias<T extends Prisma.solicitacoes$pendenciasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.solicitacoes$pendenciasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$pendenciasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   propostas<T extends Prisma.solicitacoes$propostasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.solicitacoes$propostasArgs<ExtArgs>>): Prisma.Prisma__propostasClient<runtime.Types.Result.GetResult<Prisma.$propostasPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  usuarios_solicitacoes_analista_idTousuarios<T extends Prisma.solicitacoes$usuarios_solicitacoes_analista_idTousuariosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.solicitacoes$usuarios_solicitacoes_analista_idTousuariosArgs<ExtArgs>>): Prisma.Prisma__usuariosClient<runtime.Types.Result.GetResult<Prisma.$usuariosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
-  usuarios_solicitacoes_cliente_idTousuarios<T extends Prisma.usuariosDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usuariosDefaultArgs<ExtArgs>>): Prisma.Prisma__usuariosClient<runtime.Types.Result.GetResult<Prisma.$usuariosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  usuarios_solicitacoes_analista_idTousuarios<T extends Prisma.solicitacoes$usuarios_solicitacoes_analista_idTousuariosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.solicitacoes$usuarios_solicitacoes_analista_idTousuariosArgs<ExtArgs>>): Prisma.Prisma__UsuarioClient<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  usuarios_solicitacoes_cliente_idTousuarios<T extends Prisma.UsuarioDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsuarioDefaultArgs<ExtArgs>>): Prisma.Prisma__UsuarioClient<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   modalidades<T extends Prisma.modalidadesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.modalidadesDefaultArgs<ExtArgs>>): Prisma.Prisma__modalidadesClient<runtime.Types.Result.GetResult<Prisma.$modalidadesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2996,18 +2996,18 @@ export type solicitacoes$propostasArgs<ExtArgs extends runtime.Types.Extensions.
  */
 export type solicitacoes$usuarios_solicitacoes_analista_idTousuariosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the usuarios
+   * Select specific fields to fetch from the Usuario
    */
-  select?: Prisma.usuariosSelect<ExtArgs> | null
+  select?: Prisma.UsuarioSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the usuarios
+   * Omit specific fields from the Usuario
    */
-  omit?: Prisma.usuariosOmit<ExtArgs> | null
+  omit?: Prisma.UsuarioOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.usuariosInclude<ExtArgs> | null
-  where?: Prisma.usuariosWhereInput
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
+  where?: Prisma.UsuarioWhereInput
 }
 
 /**
