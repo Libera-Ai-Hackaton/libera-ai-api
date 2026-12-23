@@ -24,17 +24,17 @@ export * from './enums.js';
 export type comentarios = Prisma.comentariosModel
 /**
  * Model documentos
- * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * This table contains check constraints and requires additional setup for migrations.
  */
 export type documentos = Prisma.documentosModel
 /**
  * Model historico_status
- * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * This table contains check constraints and requires additional setup for migrations.
  */
 export type historico_status = Prisma.historico_statusModel
 /**
  * Model modalidades
- * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * This table contains check constraints and requires additional setup for migrations.
  */
 export type modalidades = Prisma.modalidadesModel
 /**
@@ -44,12 +44,12 @@ export type modalidades = Prisma.modalidadesModel
 export type pendencias = Prisma.pendenciasModel
 /**
  * Model propostas
- * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * This table contains check constraints and requires additional setup for migrations.
  */
 export type propostas = Prisma.propostasModel
 /**
  * Model solicitacoes
- * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * This table contains check constraints and requires additional setup for migrations.
  */
 export type solicitacoes = Prisma.solicitacoesModel
 /**
@@ -58,7 +58,7 @@ export type solicitacoes = Prisma.solicitacoesModel
  */
 export type tipos_pendencia = Prisma.tipos_pendenciaModel
 /**
- * Model usuarios
- * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * Model Usuario
+ * Usuários do sistema
  */
-export type usuarios = Prisma.usuariosModel
+export type Usuario = Prisma.UsuarioModel

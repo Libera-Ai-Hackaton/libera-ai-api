@@ -14,7 +14,7 @@ import type * as Prisma from "../internal/prismaNamespace.js"
 
 /**
  * Model historico_status
- * This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+ * This table contains check constraints and requires additional setup for migrations.
  */
 export type historico_statusModel = runtime.Types.Result.DefaultSelection<Prisma.$historico_statusPayload>
 
@@ -199,7 +199,7 @@ export type historico_statusWhereInput = {
   observacao?: Prisma.StringNullableFilter<"historico_status"> | string | null
   criado_em?: Prisma.DateTimeFilter<"historico_status"> | Date | string
   solicitacoes?: Prisma.XOR<Prisma.SolicitacoesScalarRelationFilter, Prisma.solicitacoesWhereInput>
-  usuarios?: Prisma.XOR<Prisma.UsuariosNullableScalarRelationFilter, Prisma.usuariosWhereInput> | null
+  usuarios?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
 }
 
 export type historico_statusOrderByWithRelationInput = {
@@ -211,7 +211,7 @@ export type historico_statusOrderByWithRelationInput = {
   observacao?: Prisma.SortOrderInput | Prisma.SortOrder
   criado_em?: Prisma.SortOrder
   solicitacoes?: Prisma.solicitacoesOrderByWithRelationInput
-  usuarios?: Prisma.usuariosOrderByWithRelationInput
+  usuarios?: Prisma.UsuarioOrderByWithRelationInput
 }
 
 export type historico_statusWhereUniqueInput = Prisma.AtLeast<{
@@ -226,7 +226,7 @@ export type historico_statusWhereUniqueInput = Prisma.AtLeast<{
   observacao?: Prisma.StringNullableFilter<"historico_status"> | string | null
   criado_em?: Prisma.DateTimeFilter<"historico_status"> | Date | string
   solicitacoes?: Prisma.XOR<Prisma.SolicitacoesScalarRelationFilter, Prisma.solicitacoesWhereInput>
-  usuarios?: Prisma.XOR<Prisma.UsuariosNullableScalarRelationFilter, Prisma.usuariosWhereInput> | null
+  usuarios?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
 }, "id">
 
 export type historico_statusOrderByWithAggregationInput = {
@@ -262,7 +262,7 @@ export type historico_statusCreateInput = {
   observacao?: string | null
   criado_em?: Date | string
   solicitacoes: Prisma.solicitacoesCreateNestedOneWithoutHistorico_statusInput
-  usuarios?: Prisma.usuariosCreateNestedOneWithoutHistorico_statusInput
+  usuarios?: Prisma.UsuarioCreateNestedOneWithoutHistoricoStatusInput
 }
 
 export type historico_statusUncheckedCreateInput = {
@@ -282,7 +282,7 @@ export type historico_statusUpdateInput = {
   observacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   criado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   solicitacoes?: Prisma.solicitacoesUpdateOneRequiredWithoutHistorico_statusNestedInput
-  usuarios?: Prisma.usuariosUpdateOneWithoutHistorico_statusNestedInput
+  usuarios?: Prisma.UsuarioUpdateOneWithoutHistoricoStatusNestedInput
 }
 
 export type historico_statusUncheckedUpdateInput = {
@@ -457,7 +457,7 @@ export type historico_statusCreateWithoutSolicitacoesInput = {
   status_novo: string
   observacao?: string | null
   criado_em?: Date | string
-  usuarios?: Prisma.usuariosCreateNestedOneWithoutHistorico_statusInput
+  usuarios?: Prisma.UsuarioCreateNestedOneWithoutHistoricoStatusInput
 }
 
 export type historico_statusUncheckedCreateWithoutSolicitacoesInput = {
@@ -567,7 +567,7 @@ export type historico_statusUpdateWithoutSolicitacoesInput = {
   status_novo?: Prisma.StringFieldUpdateOperationsInput | string
   observacao?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   criado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  usuarios?: Prisma.usuariosUpdateOneWithoutHistorico_statusNestedInput
+  usuarios?: Prisma.UsuarioUpdateOneWithoutHistoricoStatusNestedInput
 }
 
 export type historico_statusUncheckedUpdateWithoutSolicitacoesInput = {
@@ -690,7 +690,7 @@ export type $historico_statusPayload<ExtArgs extends runtime.Types.Extensions.In
   name: "historico_status"
   objects: {
     solicitacoes: Prisma.$solicitacoesPayload<ExtArgs>
-    usuarios: Prisma.$usuariosPayload<ExtArgs> | null
+    usuarios: Prisma.$UsuarioPayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1095,7 +1095,7 @@ readonly fields: historico_statusFieldRefs;
 export interface Prisma__historico_statusClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   solicitacoes<T extends Prisma.solicitacoesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.solicitacoesDefaultArgs<ExtArgs>>): Prisma.Prisma__solicitacoesClient<runtime.Types.Result.GetResult<Prisma.$solicitacoesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  usuarios<T extends Prisma.historico_status$usuariosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.historico_status$usuariosArgs<ExtArgs>>): Prisma.Prisma__usuariosClient<runtime.Types.Result.GetResult<Prisma.$usuariosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+  usuarios<T extends Prisma.historico_status$usuariosArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.historico_status$usuariosArgs<ExtArgs>>): Prisma.Prisma__UsuarioClient<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1537,18 +1537,18 @@ export type historico_statusDeleteManyArgs<ExtArgs extends runtime.Types.Extensi
  */
 export type historico_status$usuariosArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   /**
-   * Select specific fields to fetch from the usuarios
+   * Select specific fields to fetch from the Usuario
    */
-  select?: Prisma.usuariosSelect<ExtArgs> | null
+  select?: Prisma.UsuarioSelect<ExtArgs> | null
   /**
-   * Omit specific fields from the usuarios
+   * Omit specific fields from the Usuario
    */
-  omit?: Prisma.usuariosOmit<ExtArgs> | null
+  omit?: Prisma.UsuarioOmit<ExtArgs> | null
   /**
    * Choose, which related nodes to fetch as well
    */
-  include?: Prisma.usuariosInclude<ExtArgs> | null
-  where?: Prisma.usuariosWhereInput
+  include?: Prisma.UsuarioInclude<ExtArgs> | null
+  where?: Prisma.UsuarioWhereInput
 }
 
 /**

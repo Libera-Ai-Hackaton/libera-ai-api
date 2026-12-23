@@ -183,7 +183,7 @@ export type comentariosWhereInput = {
   texto?: Prisma.StringFilter<"comentarios"> | string
   criado_em?: Prisma.DateTimeFilter<"comentarios"> | Date | string
   solicitacoes?: Prisma.XOR<Prisma.SolicitacoesScalarRelationFilter, Prisma.solicitacoesWhereInput>
-  usuarios?: Prisma.XOR<Prisma.UsuariosScalarRelationFilter, Prisma.usuariosWhereInput>
+  usuarios?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
 }
 
 export type comentariosOrderByWithRelationInput = {
@@ -193,7 +193,7 @@ export type comentariosOrderByWithRelationInput = {
   texto?: Prisma.SortOrder
   criado_em?: Prisma.SortOrder
   solicitacoes?: Prisma.solicitacoesOrderByWithRelationInput
-  usuarios?: Prisma.usuariosOrderByWithRelationInput
+  usuarios?: Prisma.UsuarioOrderByWithRelationInput
 }
 
 export type comentariosWhereUniqueInput = Prisma.AtLeast<{
@@ -206,7 +206,7 @@ export type comentariosWhereUniqueInput = Prisma.AtLeast<{
   texto?: Prisma.StringFilter<"comentarios"> | string
   criado_em?: Prisma.DateTimeFilter<"comentarios"> | Date | string
   solicitacoes?: Prisma.XOR<Prisma.SolicitacoesScalarRelationFilter, Prisma.solicitacoesWhereInput>
-  usuarios?: Prisma.XOR<Prisma.UsuariosScalarRelationFilter, Prisma.usuariosWhereInput>
+  usuarios?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
 }, "id">
 
 export type comentariosOrderByWithAggregationInput = {
@@ -236,7 +236,7 @@ export type comentariosCreateInput = {
   texto: string
   criado_em?: Date | string
   solicitacoes: Prisma.solicitacoesCreateNestedOneWithoutComentariosInput
-  usuarios: Prisma.usuariosCreateNestedOneWithoutComentariosInput
+  usuarios: Prisma.UsuarioCreateNestedOneWithoutComentariosInput
 }
 
 export type comentariosUncheckedCreateInput = {
@@ -252,7 +252,7 @@ export type comentariosUpdateInput = {
   texto?: Prisma.StringFieldUpdateOperationsInput | string
   criado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   solicitacoes?: Prisma.solicitacoesUpdateOneRequiredWithoutComentariosNestedInput
-  usuarios?: Prisma.usuariosUpdateOneRequiredWithoutComentariosNestedInput
+  usuarios?: Prisma.UsuarioUpdateOneRequiredWithoutComentariosNestedInput
 }
 
 export type comentariosUncheckedUpdateInput = {
@@ -415,7 +415,7 @@ export type comentariosCreateWithoutSolicitacoesInput = {
   id?: string
   texto: string
   criado_em?: Date | string
-  usuarios: Prisma.usuariosCreateNestedOneWithoutComentariosInput
+  usuarios: Prisma.UsuarioCreateNestedOneWithoutComentariosInput
 }
 
 export type comentariosUncheckedCreateWithoutSolicitacoesInput = {
@@ -513,7 +513,7 @@ export type comentariosUpdateWithoutSolicitacoesInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   texto?: Prisma.StringFieldUpdateOperationsInput | string
   criado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
-  usuarios?: Prisma.usuariosUpdateOneRequiredWithoutComentariosNestedInput
+  usuarios?: Prisma.UsuarioUpdateOneRequiredWithoutComentariosNestedInput
 }
 
 export type comentariosUncheckedUpdateWithoutSolicitacoesInput = {
@@ -567,7 +567,7 @@ export type comentariosSelect<ExtArgs extends runtime.Types.Extensions.InternalA
   texto?: boolean
   criado_em?: boolean
   solicitacoes?: boolean | Prisma.solicitacoesDefaultArgs<ExtArgs>
-  usuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["comentarios"]>
 
 export type comentariosSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -577,7 +577,7 @@ export type comentariosSelectCreateManyAndReturn<ExtArgs extends runtime.Types.E
   texto?: boolean
   criado_em?: boolean
   solicitacoes?: boolean | Prisma.solicitacoesDefaultArgs<ExtArgs>
-  usuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["comentarios"]>
 
 export type comentariosSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -587,7 +587,7 @@ export type comentariosSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.E
   texto?: boolean
   criado_em?: boolean
   solicitacoes?: boolean | Prisma.solicitacoesDefaultArgs<ExtArgs>
-  usuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["comentarios"]>
 
 export type comentariosSelectScalar = {
@@ -601,22 +601,22 @@ export type comentariosSelectScalar = {
 export type comentariosOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "solicitacao_id" | "usuario_id" | "texto" | "criado_em", ExtArgs["result"]["comentarios"]>
 export type comentariosInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   solicitacoes?: boolean | Prisma.solicitacoesDefaultArgs<ExtArgs>
-  usuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }
 export type comentariosIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   solicitacoes?: boolean | Prisma.solicitacoesDefaultArgs<ExtArgs>
-  usuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }
 export type comentariosIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   solicitacoes?: boolean | Prisma.solicitacoesDefaultArgs<ExtArgs>
-  usuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }
 
 export type $comentariosPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "comentarios"
   objects: {
     solicitacoes: Prisma.$solicitacoesPayload<ExtArgs>
-    usuarios: Prisma.$usuariosPayload<ExtArgs>
+    usuarios: Prisma.$UsuarioPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1019,7 +1019,7 @@ readonly fields: comentariosFieldRefs;
 export interface Prisma__comentariosClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   solicitacoes<T extends Prisma.solicitacoesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.solicitacoesDefaultArgs<ExtArgs>>): Prisma.Prisma__solicitacoesClient<runtime.Types.Result.GetResult<Prisma.$solicitacoesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  usuarios<T extends Prisma.usuariosDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usuariosDefaultArgs<ExtArgs>>): Prisma.Prisma__usuariosClient<runtime.Types.Result.GetResult<Prisma.$usuariosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  usuarios<T extends Prisma.UsuarioDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsuarioDefaultArgs<ExtArgs>>): Prisma.Prisma__UsuarioClient<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.

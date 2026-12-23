@@ -200,7 +200,7 @@ export type pendenciasWhereInput = {
   resolvida_em?: Prisma.DateTimeNullableFilter<"pendencias"> | Date | string | null
   solicitacoes?: Prisma.XOR<Prisma.SolicitacoesScalarRelationFilter, Prisma.solicitacoesWhereInput>
   tipos_pendencia?: Prisma.XOR<Prisma.Tipos_pendenciaScalarRelationFilter, Prisma.tipos_pendenciaWhereInput>
-  usuarios?: Prisma.XOR<Prisma.UsuariosScalarRelationFilter, Prisma.usuariosWhereInput>
+  usuarios?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
 }
 
 export type pendenciasOrderByWithRelationInput = {
@@ -213,7 +213,7 @@ export type pendenciasOrderByWithRelationInput = {
   resolvida_em?: Prisma.SortOrderInput | Prisma.SortOrder
   solicitacoes?: Prisma.solicitacoesOrderByWithRelationInput
   tipos_pendencia?: Prisma.tipos_pendenciaOrderByWithRelationInput
-  usuarios?: Prisma.usuariosOrderByWithRelationInput
+  usuarios?: Prisma.UsuarioOrderByWithRelationInput
 }
 
 export type pendenciasWhereUniqueInput = Prisma.AtLeast<{
@@ -229,7 +229,7 @@ export type pendenciasWhereUniqueInput = Prisma.AtLeast<{
   resolvida_em?: Prisma.DateTimeNullableFilter<"pendencias"> | Date | string | null
   solicitacoes?: Prisma.XOR<Prisma.SolicitacoesScalarRelationFilter, Prisma.solicitacoesWhereInput>
   tipos_pendencia?: Prisma.XOR<Prisma.Tipos_pendenciaScalarRelationFilter, Prisma.tipos_pendenciaWhereInput>
-  usuarios?: Prisma.XOR<Prisma.UsuariosScalarRelationFilter, Prisma.usuariosWhereInput>
+  usuarios?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
 }, "id">
 
 export type pendenciasOrderByWithAggregationInput = {
@@ -265,7 +265,7 @@ export type pendenciasCreateInput = {
   resolvida_em?: Date | string | null
   solicitacoes: Prisma.solicitacoesCreateNestedOneWithoutPendenciasInput
   tipos_pendencia: Prisma.tipos_pendenciaCreateNestedOneWithoutPendenciasInput
-  usuarios: Prisma.usuariosCreateNestedOneWithoutPendenciasInput
+  usuarios: Prisma.UsuarioCreateNestedOneWithoutPendenciasInput
 }
 
 export type pendenciasUncheckedCreateInput = {
@@ -285,7 +285,7 @@ export type pendenciasUpdateInput = {
   resolvida_em?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   solicitacoes?: Prisma.solicitacoesUpdateOneRequiredWithoutPendenciasNestedInput
   tipos_pendencia?: Prisma.tipos_pendenciaUpdateOneRequiredWithoutPendenciasNestedInput
-  usuarios?: Prisma.usuariosUpdateOneRequiredWithoutPendenciasNestedInput
+  usuarios?: Prisma.UsuarioUpdateOneRequiredWithoutPendenciasNestedInput
 }
 
 export type pendenciasUncheckedUpdateInput = {
@@ -501,7 +501,7 @@ export type pendenciasCreateWithoutSolicitacoesInput = {
   criada_em?: Date | string
   resolvida_em?: Date | string | null
   tipos_pendencia: Prisma.tipos_pendenciaCreateNestedOneWithoutPendenciasInput
-  usuarios: Prisma.usuariosCreateNestedOneWithoutPendenciasInput
+  usuarios: Prisma.UsuarioCreateNestedOneWithoutPendenciasInput
 }
 
 export type pendenciasUncheckedCreateWithoutSolicitacoesInput = {
@@ -558,7 +558,7 @@ export type pendenciasCreateWithoutTipos_pendenciaInput = {
   criada_em?: Date | string
   resolvida_em?: Date | string | null
   solicitacoes: Prisma.solicitacoesCreateNestedOneWithoutPendenciasInput
-  usuarios: Prisma.usuariosCreateNestedOneWithoutPendenciasInput
+  usuarios: Prisma.UsuarioCreateNestedOneWithoutPendenciasInput
 }
 
 export type pendenciasUncheckedCreateWithoutTipos_pendenciaInput = {
@@ -655,7 +655,7 @@ export type pendenciasUpdateWithoutSolicitacoesInput = {
   criada_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvida_em?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   tipos_pendencia?: Prisma.tipos_pendenciaUpdateOneRequiredWithoutPendenciasNestedInput
-  usuarios?: Prisma.usuariosUpdateOneRequiredWithoutPendenciasNestedInput
+  usuarios?: Prisma.UsuarioUpdateOneRequiredWithoutPendenciasNestedInput
 }
 
 export type pendenciasUncheckedUpdateWithoutSolicitacoesInput = {
@@ -691,7 +691,7 @@ export type pendenciasUpdateWithoutTipos_pendenciaInput = {
   criada_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   resolvida_em?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   solicitacoes?: Prisma.solicitacoesUpdateOneRequiredWithoutPendenciasNestedInput
-  usuarios?: Prisma.usuariosUpdateOneRequiredWithoutPendenciasNestedInput
+  usuarios?: Prisma.UsuarioUpdateOneRequiredWithoutPendenciasNestedInput
 }
 
 export type pendenciasUncheckedUpdateWithoutTipos_pendenciaInput = {
@@ -760,7 +760,7 @@ export type pendenciasSelect<ExtArgs extends runtime.Types.Extensions.InternalAr
   resolvida_em?: boolean
   solicitacoes?: boolean | Prisma.solicitacoesDefaultArgs<ExtArgs>
   tipos_pendencia?: boolean | Prisma.tipos_pendenciaDefaultArgs<ExtArgs>
-  usuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pendencias"]>
 
 export type pendenciasSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -773,7 +773,7 @@ export type pendenciasSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Ex
   resolvida_em?: boolean
   solicitacoes?: boolean | Prisma.solicitacoesDefaultArgs<ExtArgs>
   tipos_pendencia?: boolean | Prisma.tipos_pendenciaDefaultArgs<ExtArgs>
-  usuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pendencias"]>
 
 export type pendenciasSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -786,7 +786,7 @@ export type pendenciasSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Ex
   resolvida_em?: boolean
   solicitacoes?: boolean | Prisma.solicitacoesDefaultArgs<ExtArgs>
   tipos_pendencia?: boolean | Prisma.tipos_pendenciaDefaultArgs<ExtArgs>
-  usuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["pendencias"]>
 
 export type pendenciasSelectScalar = {
@@ -803,17 +803,17 @@ export type pendenciasOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs
 export type pendenciasInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   solicitacoes?: boolean | Prisma.solicitacoesDefaultArgs<ExtArgs>
   tipos_pendencia?: boolean | Prisma.tipos_pendenciaDefaultArgs<ExtArgs>
-  usuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }
 export type pendenciasIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   solicitacoes?: boolean | Prisma.solicitacoesDefaultArgs<ExtArgs>
   tipos_pendencia?: boolean | Prisma.tipos_pendenciaDefaultArgs<ExtArgs>
-  usuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }
 export type pendenciasIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   solicitacoes?: boolean | Prisma.solicitacoesDefaultArgs<ExtArgs>
   tipos_pendencia?: boolean | Prisma.tipos_pendenciaDefaultArgs<ExtArgs>
-  usuarios?: boolean | Prisma.usuariosDefaultArgs<ExtArgs>
+  usuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
 }
 
 export type $pendenciasPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -821,7 +821,7 @@ export type $pendenciasPayload<ExtArgs extends runtime.Types.Extensions.Internal
   objects: {
     solicitacoes: Prisma.$solicitacoesPayload<ExtArgs>
     tipos_pendencia: Prisma.$tipos_pendenciaPayload<ExtArgs>
-    usuarios: Prisma.$usuariosPayload<ExtArgs>
+    usuarios: Prisma.$UsuarioPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1227,7 +1227,7 @@ export interface Prisma__pendenciasClient<T, Null = never, ExtArgs extends runti
   readonly [Symbol.toStringTag]: "PrismaPromise"
   solicitacoes<T extends Prisma.solicitacoesDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.solicitacoesDefaultArgs<ExtArgs>>): Prisma.Prisma__solicitacoesClient<runtime.Types.Result.GetResult<Prisma.$solicitacoesPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   tipos_pendencia<T extends Prisma.tipos_pendenciaDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.tipos_pendenciaDefaultArgs<ExtArgs>>): Prisma.Prisma__tipos_pendenciaClient<runtime.Types.Result.GetResult<Prisma.$tipos_pendenciaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
-  usuarios<T extends Prisma.usuariosDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.usuariosDefaultArgs<ExtArgs>>): Prisma.Prisma__usuariosClient<runtime.Types.Result.GetResult<Prisma.$usuariosPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  usuarios<T extends Prisma.UsuarioDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UsuarioDefaultArgs<ExtArgs>>): Prisma.Prisma__UsuarioClient<runtime.Types.Result.GetResult<Prisma.$UsuarioPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
