@@ -5,7 +5,7 @@ import {
   NotFoundException,
   UnprocessableEntityException,
 } from '@nestjs/common';
-import { hash } from 'argon2';
+import { hash, verify } from 'argon2';
 import { Prisma, type Usuario } from '../../../generated/prisma/client.js';
 import { PrismaService } from '../../../shared/infrastructure/prisma/prisma.service.js';
 import { cpfValido, mascararCpf, somenteDigitos } from '../domain/cpf.js';
@@ -23,7 +23,7 @@ export class UsuariosService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly cripto: CpfCriptoService,
-  ) {}
+  ) { }
 
   async criarCliente({ senha, cpf, dataNascimento, ...dados }: CriarClienteDto) {
     if (!cpfValido(cpf)) {
@@ -31,14 +31,35 @@ export class UsuariosService {
     }
 
     const digitos = somenteDigitos(cpf);
+    const cpfHash = this.cripto.hash(digitos);
+    const nascimento = dataNascimento ? new Date(dataNascimento) : undefined;
+
+    const inativo = await this.prisma.usuario.findFirst({
+      where: { cpfHash, email: dados.email, perfil: Perfil.CLIENT, ativo: false },
+    });
+
+    if (inativo) {
+      if (!(await verify(inativo.senhaHash, senha))) {
+        throw new ConflictException(
+          'Essa conta foi desativada. Use a senha anterior para reativá-la',
+        );
+      }
+
+      const usuario = await this.prisma.usuario.update({
+        where: { id: inativo.id },
+        data: { ...dados, dataNascimento: nascimento, ativo: true },
+      });
+
+      return this.apresentar(usuario);
+    }
 
     return this.criar({
       ...dados,
       perfil: Perfil.CLIENT,
       senhaHash: await hash(senha),
       cpfCifrado: this.cripto.cifrar(digitos),
-      cpfHash: this.cripto.hash(digitos),
-      dataNascimento: dataNascimento ? new Date(dataNascimento) : undefined,
+      cpfHash,
+      dataNascimento: nascimento,
     });
   }
 

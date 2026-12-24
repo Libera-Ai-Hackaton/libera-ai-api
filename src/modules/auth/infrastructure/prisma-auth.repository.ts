@@ -21,7 +21,7 @@ export class PrismaAuthRepository extends AuthRepository {
         ativo: true,
       },
     });
-    if (!usuario || !usuario.ativo) return null;
+    if (!usuario) return null;
 
     return {
       id: usuario.id,
@@ -29,6 +29,14 @@ export class PrismaAuthRepository extends AuthRepository {
       email: usuario.email,
       senhaHash: usuario.senhaHash,
       perfil: usuario.perfil as Perfil,
+      ativo: usuario.ativo,
     };
+  }
+
+  async reativar(id: string): Promise<void> {
+    await this.prisma.usuario.update({
+      where: { id },
+      data: { ativo: true },
+    });
   }
 }

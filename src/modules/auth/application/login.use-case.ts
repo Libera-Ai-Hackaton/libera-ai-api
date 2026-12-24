@@ -2,6 +2,7 @@ import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
 import { AuthRepository } from '../domain/auth.repository';
+import { Perfil } from '../../usuarios/domain/perfil';
 
 @Injectable()
 export class LoginUseCase {
@@ -11,7 +12,7 @@ export class LoginUseCase {
   constructor(
     private readonly repository: AuthRepository,
     private readonly jwt: JwtService,
-  ) {}
+  ) { }
 
   async executar(email: string, senha: string) {
     const usuario = await this.repository.buscarPorEmail(email.trim().toLowerCase());
@@ -20,6 +21,13 @@ export class LoginUseCase {
 
     if (!usuario || !senhaConfere) {
       throw new UnauthorizedException('E-mail ou senha inválidos');
+    }
+
+    if (!usuario.ativo) {
+      if (usuario.perfil !== Perfil.CLIENT) {
+        throw new UnauthorizedException('E-mail ou senha inválidos');
+      }
+      await this.repository.reativar(usuario.id);
     }
 
     const accessToken = await this.jwt.signAsync({ sub: usuario.id, perfil: usuario.perfil });
