@@ -6,6 +6,7 @@ export interface UsuarioAutenticavel {
   email: string;
   senhaHash: string;
   perfil: Perfil;
+  ativo: boolean;
 }
 
 export interface UsuarioAutenticado {
