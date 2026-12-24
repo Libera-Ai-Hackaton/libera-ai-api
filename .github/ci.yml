@@ -25,18 +25,10 @@ jobs:
 
     env:
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/libera_ai_test
-      DB_USER: libera
-      DB_PASSWORD: D6Z6pXATZag6VGf2Qtw
-      DB_NAME: libera_ai
-      DATABASE_URL: postgresql://libera:D6Z6pXATZag6VGf2Qtw@localhost:5432/libera_ai
-
-      CPF_ENCRYPTION_KEY: WjCcWKs9kNe2Lgm6gcMf7UaNmKzYdJ8mdGaY4N5hkEo
-      CPF_HMAC_KEY: fBFvuqbiFwO3FK6epWGYTbYvuOtPQ1oZYdwAk0N/3e4
-
-      DATABASE_URL_TEST: postgresql://libera:D6Z6pXATZag6VGf2Qtw@localhost:5432/libera_ai_test
-
-      JWT_SECRET: FSiiz8X70B4zs9tdMeQuGo620LwNtvVIvUg132iAn28e249R
-
+      DATABASE_URL_TEST: postgresql://postgres:postgres@localhost:5432/libera_ai_test
+      CPF_ENCRYPTION_KEY: ${{ secrets.CPF_ENCRYPTION_KEY }}
+      CPF_HMAC_KEY: ${{ secrets.CPF_HMAC_KEY }}
+      JWT_SECRET: ${{ secrets.JWT_SECRET }}
 
     steps:
       - uses: actions/checkout@v4
