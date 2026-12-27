@@ -3,6 +3,7 @@ name: CI
 on:
   pull_request:
     branches: [main]
+  workflow_dispatch:
 
 jobs:
   test:
@@ -24,19 +25,12 @@ jobs:
           --health-retries 5
 
     env:
+      # Banco temporário, existe só durante a execução
+      DB_USER: postgres
+      DB_PASSWORD: postgres
+      DB_NAME: libera_ai_test
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/libera_ai_test
-      DB_USER: libera
-      DB_PASSWORD: D6Z6pXATZag6VGf2Qtw
-      DB_NAME: libera_ai
-      DATABASE_URL: postgresql://libera:D6Z6pXATZag6VGf2Qtw@localhost:5432/libera_ai
-
-      CPF_ENCRYPTION_KEY: WjCcWKs9kNe2Lgm6gcMf7UaNmKzYdJ8mdGaY4N5hkEo
-      CPF_HMAC_KEY: fBFvuqbiFwO3FK6epWGYTbYvuOtPQ1oZYdwAk0N/3e4
-
-      DATABASE_URL_TEST: postgresql://libera:D6Z6pXATZag6VGf2Qtw@localhost:5432/libera_ai_test
-
-      JWT_SECRET: FSiiz8X70B4zs9tdMeQuGo620LwNtvVIvUg132iAn28e249R
-
+      DATABASE_URL_TEST: postgresql://postgres:postgres@localhost:5432/libera_ai_test
 
     steps:
       - uses: actions/checkout@v4
@@ -45,6 +39,12 @@ jobs:
         with:
           node-version: 24
           cache: npm
+
+      - name: Gerar chaves temporárias
+        run: |
+          echo "CPF_ENCRYPTION_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+          echo "CPF_HMAC_KEY=$(openssl rand -base64 32)" >> "$GITHUB_ENV"
+          echo "JWT_SECRET=$(openssl rand -hex 32)" >> "$GITHUB_ENV"
 
       - run: npm ci
       - run: npx prisma generate
