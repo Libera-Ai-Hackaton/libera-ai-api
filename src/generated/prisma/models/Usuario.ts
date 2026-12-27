@@ -44,8 +44,8 @@ export type UsuarioMinAggregateOutputType = {
   perfil: string | null
   dataNascimento: Date | null
   salario: runtime.Decimal | null
-  criadoEm: Date | null
   ativo: boolean | null
+  criadoEm: Date | null
 }
 
 export type UsuarioMaxAggregateOutputType = {
@@ -58,6 +58,7 @@ export type UsuarioMaxAggregateOutputType = {
   perfil: string | null
   dataNascimento: Date | null
   salario: runtime.Decimal | null
+  ativo: boolean | null
   criadoEm: Date | null
 }
 
@@ -71,6 +72,7 @@ export type UsuarioCountAggregateOutputType = {
   perfil: number
   dataNascimento: number
   salario: number
+  ativo: number
   criadoEm: number
   _all: number
 }
@@ -94,6 +96,7 @@ export type UsuarioMinAggregateInputType = {
   perfil?: true
   dataNascimento?: true
   salario?: true
+  ativo?: true
   criadoEm?: true
 }
 
@@ -107,6 +110,7 @@ export type UsuarioMaxAggregateInputType = {
   perfil?: true
   dataNascimento?: true
   salario?: true
+  ativo?: true
   criadoEm?: true
 }
 
@@ -120,6 +124,7 @@ export type UsuarioCountAggregateInputType = {
   perfil?: true
   dataNascimento?: true
   salario?: true
+  ativo?: true
   criadoEm?: true
   _all?: true
 }
@@ -220,8 +225,8 @@ export type UsuarioGroupByOutputType = {
   perfil: string
   dataNascimento: Date | null
   salario: runtime.Decimal | null
-  criadoEm: Date
   ativo: boolean
+  criadoEm: Date
   _count: UsuarioCountAggregateOutputType | null
   _avg: UsuarioAvgAggregateOutputType | null
   _sum: UsuarioSumAggregateOutputType | null
@@ -257,8 +262,8 @@ export type UsuarioWhereInput = {
   perfil?: Prisma.StringFilter<"Usuario"> | string
   dataNascimento?: Prisma.DateTimeNullableFilter<"Usuario"> | Date | string | null
   salario?: Prisma.DecimalNullableFilter<"Usuario"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFilter<"Usuario"> | Date | string
   ativo?: Prisma.BoolFilter<"Usuario"> | boolean
+  criadoEm?: Prisma.DateTimeFilter<"Usuario"> | Date | string
   comentarios?: Prisma.ComentariosListRelationFilter
   historicoStatus?: Prisma.Historico_statusListRelationFilter
   pendencias?: Prisma.PendenciasListRelationFilter
@@ -276,8 +281,8 @@ export type UsuarioOrderByWithRelationInput = {
   perfil?: Prisma.SortOrder
   dataNascimento?: Prisma.SortOrderInput | Prisma.SortOrder
   salario?: Prisma.SortOrderInput | Prisma.SortOrder
-  criadoEm?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
+  criadoEm?: Prisma.SortOrder
   comentarios?: Prisma.comentariosOrderByRelationAggregateInput
   historicoStatus?: Prisma.historico_statusOrderByRelationAggregateInput
   pendencias?: Prisma.pendenciasOrderByRelationAggregateInput
@@ -298,8 +303,8 @@ export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
   perfil?: Prisma.StringFilter<"Usuario"> | string
   dataNascimento?: Prisma.DateTimeNullableFilter<"Usuario"> | Date | string | null
   salario?: Prisma.DecimalNullableFilter<"Usuario"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFilter<"Usuario"> | Date | string
   ativo?: Prisma.BoolFilter<"Usuario"> | boolean
+  criadoEm?: Prisma.DateTimeFilter<"Usuario"> | Date | string
   comentarios?: Prisma.ComentariosListRelationFilter
   historicoStatus?: Prisma.Historico_statusListRelationFilter
   pendencias?: Prisma.PendenciasListRelationFilter
@@ -317,8 +322,8 @@ export type UsuarioOrderByWithAggregationInput = {
   perfil?: Prisma.SortOrder
   dataNascimento?: Prisma.SortOrderInput | Prisma.SortOrder
   salario?: Prisma.SortOrderInput | Prisma.SortOrder
-  criadoEm?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
+  criadoEm?: Prisma.SortOrder
   _count?: Prisma.UsuarioCountOrderByAggregateInput
   _avg?: Prisma.UsuarioAvgOrderByAggregateInput
   _max?: Prisma.UsuarioMaxOrderByAggregateInput
@@ -339,8 +344,8 @@ export type UsuarioScalarWhereWithAggregatesInput = {
   perfil?: Prisma.StringWithAggregatesFilter<"Usuario"> | string
   dataNascimento?: Prisma.DateTimeNullableWithAggregatesFilter<"Usuario"> | Date | string | null
   salario?: Prisma.DecimalNullableWithAggregatesFilter<"Usuario"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeWithAggregatesFilter<"Usuario"> | Date | string
   ativo?: Prisma.BoolWithAggregatesFilter<"Usuario"> | boolean
+  criadoEm?: Prisma.DateTimeWithAggregatesFilter<"Usuario"> | Date | string
 }
 
 export type UsuarioCreateInput = {
@@ -353,8 +358,8 @@ export type UsuarioCreateInput = {
   perfil: string
   dataNascimento?: Date | string | null
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Date | string
   ativo?: boolean
+  criadoEm?: Date | string
   comentarios?: Prisma.comentariosCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutUsuariosInput
@@ -372,8 +377,8 @@ export type UsuarioUncheckedCreateInput = {
   perfil: string
   dataNascimento?: Date | string | null
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Date | string
   ativo?: boolean
+  criadoEm?: Date | string
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusUncheckedCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutUsuariosInput
@@ -391,8 +396,8 @@ export type UsuarioUpdateInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comentarios?: Prisma.comentariosUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutUsuariosNestedInput
@@ -410,8 +415,8 @@ export type UsuarioUncheckedUpdateInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUncheckedUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutUsuariosNestedInput
@@ -429,8 +434,8 @@ export type UsuarioCreateManyInput = {
   perfil: string
   dataNascimento?: Date | string | null
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Date | string
   ativo?: boolean
+  criadoEm?: Date | string
 }
 
 export type UsuarioUpdateManyMutationInput = {
@@ -443,8 +448,8 @@ export type UsuarioUpdateManyMutationInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UsuarioUncheckedUpdateManyInput = {
@@ -457,8 +462,8 @@ export type UsuarioUncheckedUpdateManyInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
 
 export type UsuarioScalarRelationFilter = {
@@ -481,8 +486,8 @@ export type UsuarioCountOrderByAggregateInput = {
   perfil?: Prisma.SortOrder
   dataNascimento?: Prisma.SortOrder
   salario?: Prisma.SortOrder
-  criadoEm?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
+  criadoEm?: Prisma.SortOrder
 }
 
 export type UsuarioAvgOrderByAggregateInput = {
@@ -499,8 +504,8 @@ export type UsuarioMaxOrderByAggregateInput = {
   perfil?: Prisma.SortOrder
   dataNascimento?: Prisma.SortOrder
   salario?: Prisma.SortOrder
-  criadoEm?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
+  criadoEm?: Prisma.SortOrder
 }
 
 export type UsuarioMinOrderByAggregateInput = {
@@ -513,8 +518,8 @@ export type UsuarioMinOrderByAggregateInput = {
   perfil?: Prisma.SortOrder
   dataNascimento?: Prisma.SortOrder
   salario?: Prisma.SortOrder
-  criadoEm?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
+  criadoEm?: Prisma.SortOrder
 }
 
 export type UsuarioSumOrderByAggregateInput = {
@@ -613,8 +618,8 @@ export type UsuarioCreateWithoutComentariosInput = {
   perfil: string
   dataNascimento?: Date | string | null
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Date | string
   ativo?: boolean
+  criadoEm?: Date | string
   historicoStatus?: Prisma.historico_statusCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
@@ -631,8 +636,8 @@ export type UsuarioUncheckedCreateWithoutComentariosInput = {
   perfil: string
   dataNascimento?: Date | string | null
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Date | string
   ativo?: boolean
+  criadoEm?: Date | string
   historicoStatus?: Prisma.historico_statusUncheckedCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
@@ -665,8 +670,8 @@ export type UsuarioUpdateWithoutComentariosInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   historicoStatus?: Prisma.historico_statusUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
@@ -683,8 +688,8 @@ export type UsuarioUncheckedUpdateWithoutComentariosInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   historicoStatus?: Prisma.historico_statusUncheckedUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
@@ -701,8 +706,8 @@ export type UsuarioCreateWithoutHistoricoStatusInput = {
   perfil: string
   dataNascimento?: Date | string | null
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Date | string
   ativo?: boolean
+  criadoEm?: Date | string
   comentarios?: Prisma.comentariosCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
@@ -719,8 +724,8 @@ export type UsuarioUncheckedCreateWithoutHistoricoStatusInput = {
   perfil: string
   dataNascimento?: Date | string | null
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Date | string
   ativo?: boolean
+  criadoEm?: Date | string
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
@@ -753,8 +758,8 @@ export type UsuarioUpdateWithoutHistoricoStatusInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comentarios?: Prisma.comentariosUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
@@ -771,8 +776,8 @@ export type UsuarioUncheckedUpdateWithoutHistoricoStatusInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
@@ -789,8 +794,8 @@ export type UsuarioCreateWithoutPendenciasInput = {
   perfil: string
   dataNascimento?: Date | string | null
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Date | string
   ativo?: boolean
+  criadoEm?: Date | string
   comentarios?: Prisma.comentariosCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
@@ -807,8 +812,8 @@ export type UsuarioUncheckedCreateWithoutPendenciasInput = {
   perfil: string
   dataNascimento?: Date | string | null
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Date | string
   ativo?: boolean
+  criadoEm?: Date | string
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusUncheckedCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
@@ -841,8 +846,8 @@ export type UsuarioUpdateWithoutPendenciasInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comentarios?: Prisma.comentariosUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
@@ -859,8 +864,8 @@ export type UsuarioUncheckedUpdateWithoutPendenciasInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUncheckedUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
@@ -877,8 +882,8 @@ export type UsuarioCreateWithoutSolicitacoesAnalistaInput = {
   perfil: string
   dataNascimento?: Date | string | null
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Date | string
   ativo?: boolean
+  criadoEm?: Date | string
   comentarios?: Prisma.comentariosCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutUsuariosInput
@@ -895,8 +900,8 @@ export type UsuarioUncheckedCreateWithoutSolicitacoesAnalistaInput = {
   perfil: string
   dataNascimento?: Date | string | null
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Date | string
   ativo?: boolean
+  criadoEm?: Date | string
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusUncheckedCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutUsuariosInput
@@ -918,8 +923,8 @@ export type UsuarioCreateWithoutSolicitacoesClienteInput = {
   perfil: string
   dataNascimento?: Date | string | null
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Date | string
   ativo?: boolean
+  criadoEm?: Date | string
   comentarios?: Prisma.comentariosCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutUsuariosInput
@@ -936,8 +941,8 @@ export type UsuarioUncheckedCreateWithoutSolicitacoesClienteInput = {
   perfil: string
   dataNascimento?: Date | string | null
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Date | string
   ativo?: boolean
+  criadoEm?: Date | string
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusUncheckedCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutUsuariosInput
@@ -970,8 +975,8 @@ export type UsuarioUpdateWithoutSolicitacoesAnalistaInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comentarios?: Prisma.comentariosUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutUsuariosNestedInput
@@ -988,8 +993,8 @@ export type UsuarioUncheckedUpdateWithoutSolicitacoesAnalistaInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUncheckedUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutUsuariosNestedInput
@@ -1017,8 +1022,8 @@ export type UsuarioUpdateWithoutSolicitacoesClienteInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comentarios?: Prisma.comentariosUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutUsuariosNestedInput
@@ -1035,8 +1040,8 @@ export type UsuarioUncheckedUpdateWithoutSolicitacoesClienteInput = {
   perfil?: Prisma.StringFieldUpdateOperationsInput | string
   dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
-  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUncheckedUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutUsuariosNestedInput
@@ -1120,8 +1125,8 @@ export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   perfil?: boolean
   dataNascimento?: boolean
   salario?: boolean
-  criadoEm?: boolean
   ativo?: boolean
+  criadoEm?: boolean
   comentarios?: boolean | Prisma.Usuario$comentariosArgs<ExtArgs>
   historicoStatus?: boolean | Prisma.Usuario$historicoStatusArgs<ExtArgs>
   pendencias?: boolean | Prisma.Usuario$pendenciasArgs<ExtArgs>
@@ -1140,8 +1145,8 @@ export type UsuarioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   perfil?: boolean
   dataNascimento?: boolean
   salario?: boolean
-  criadoEm?: boolean
   ativo?: boolean
+  criadoEm?: boolean
 }, ExtArgs["result"]["usuario"]>
 
 export type UsuarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1154,8 +1159,8 @@ export type UsuarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   perfil?: boolean
   dataNascimento?: boolean
   salario?: boolean
-  criadoEm?: boolean
   ativo?: boolean
+  criadoEm?: boolean
 }, ExtArgs["result"]["usuario"]>
 
 export type UsuarioSelectScalar = {
@@ -1168,11 +1173,11 @@ export type UsuarioSelectScalar = {
   perfil?: boolean
   dataNascimento?: boolean
   salario?: boolean
-  criadoEm?: boolean
   ativo?: boolean
+  criadoEm?: boolean
 }
 
-export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "cpfCifrado" | "cpfHash" | "email" | "senhaHash" | "perfil" | "dataNascimento" | "salario" | "criadoEm" | "ativo", ExtArgs["result"]["usuario"]>
+export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "cpfCifrado" | "cpfHash" | "email" | "senhaHash" | "perfil" | "dataNascimento" | "salario" | "ativo" | "criadoEm", ExtArgs["result"]["usuario"]>
 export type UsuarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   comentarios?: boolean | Prisma.Usuario$comentariosArgs<ExtArgs>
   historicoStatus?: boolean | Prisma.Usuario$historicoStatusArgs<ExtArgs>
@@ -1203,8 +1208,8 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     perfil: string
     dataNascimento: Date | null
     salario: runtime.Decimal | null
-    criadoEm: Date
     ativo: boolean
+    criadoEm: Date
   }, ExtArgs["result"]["usuario"]>
   composites: {}
 }
@@ -1642,8 +1647,8 @@ export interface UsuarioFieldRefs {
   readonly perfil: Prisma.FieldRef<"Usuario", 'String'>
   readonly dataNascimento: Prisma.FieldRef<"Usuario", 'DateTime'>
   readonly salario: Prisma.FieldRef<"Usuario", 'Decimal'>
-  readonly criadoEm: Prisma.FieldRef<"Usuario", 'DateTime'>
   readonly ativo: Prisma.FieldRef<"Usuario", 'Boolean'>
+  readonly criadoEm: Prisma.FieldRef<"Usuario", 'DateTime'>
 }
     
 
