@@ -117,6 +117,8 @@ model solicitacoes {
   historico_status historico_status[]
   pendencias       pendencias[]
   propostas        propostas?
+  codigo Int @unique @default(autoincrement())
+  valor_total Decimal @db.Decimal(14, 2)
 
   usuarios_solicitacoes_analista_idTousuarios Usuario? @relation("solicitacoes_analista_idTousuarios", fields: [analista_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
   usuarios_solicitacoes_cliente_idTousuarios  Usuario  @relation("solicitacoes_cliente_idTousuarios", fields: [cliente_id], references: [id], onDelete: NoAction, onUpdate: NoAction)

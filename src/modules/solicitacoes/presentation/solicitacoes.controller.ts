@@ -64,7 +64,7 @@ export class SolicitacoesController {
   @Get(':id')
   @Roles('CLIENT', 'ANALYST')
   buscar(@CurrentUser() u: UsuarioToken, @Param('id', ParseUUIDPipe) id: string) {
-    return this.service.buscarPorId(ator(u), id);
+    return this.service.detalhar(ator(u), id);
   }
 
   @Patch(':id/analista')

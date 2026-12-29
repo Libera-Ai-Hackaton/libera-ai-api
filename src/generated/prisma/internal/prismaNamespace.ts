@@ -1297,7 +1297,9 @@ export const SolicitacoesScalarFieldEnum = {
   valor_parcela: 'valor_parcela',
   alerta_renda: 'alerta_renda',
   solicitado_em: 'solicitado_em',
-  atualizado_em: 'atualizado_em'
+  atualizado_em: 'atualizado_em',
+  codigo: 'codigo',
+  valor_total: 'valor_total'
 } as const
 
 export type SolicitacoesScalarFieldEnum = (typeof SolicitacoesScalarFieldEnum)[keyof typeof SolicitacoesScalarFieldEnum]

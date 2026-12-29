@@ -32,6 +32,8 @@ export type SolicitacoesAvgAggregateOutputType = {
   renda_mensal: runtime.Decimal | null
   taxa_juros: runtime.Decimal | null
   valor_parcela: runtime.Decimal | null
+  codigo: number | null
+  valor_total: runtime.Decimal | null
 }
 
 export type SolicitacoesSumAggregateOutputType = {
@@ -40,6 +42,8 @@ export type SolicitacoesSumAggregateOutputType = {
   renda_mensal: runtime.Decimal | null
   taxa_juros: runtime.Decimal | null
   valor_parcela: runtime.Decimal | null
+  codigo: number | null
+  valor_total: runtime.Decimal | null
 }
 
 export type SolicitacoesMinAggregateOutputType = {
@@ -58,6 +62,8 @@ export type SolicitacoesMinAggregateOutputType = {
   alerta_renda: boolean | null
   solicitado_em: Date | null
   atualizado_em: Date | null
+  codigo: number | null
+  valor_total: runtime.Decimal | null
 }
 
 export type SolicitacoesMaxAggregateOutputType = {
@@ -76,6 +82,8 @@ export type SolicitacoesMaxAggregateOutputType = {
   alerta_renda: boolean | null
   solicitado_em: Date | null
   atualizado_em: Date | null
+  codigo: number | null
+  valor_total: runtime.Decimal | null
 }
 
 export type SolicitacoesCountAggregateOutputType = {
@@ -94,6 +102,8 @@ export type SolicitacoesCountAggregateOutputType = {
   alerta_renda: number
   solicitado_em: number
   atualizado_em: number
+  codigo: number
+  valor_total: number
   _all: number
 }
 
@@ -104,6 +114,8 @@ export type SolicitacoesAvgAggregateInputType = {
   renda_mensal?: true
   taxa_juros?: true
   valor_parcela?: true
+  codigo?: true
+  valor_total?: true
 }
 
 export type SolicitacoesSumAggregateInputType = {
@@ -112,6 +124,8 @@ export type SolicitacoesSumAggregateInputType = {
   renda_mensal?: true
   taxa_juros?: true
   valor_parcela?: true
+  codigo?: true
+  valor_total?: true
 }
 
 export type SolicitacoesMinAggregateInputType = {
@@ -130,6 +144,8 @@ export type SolicitacoesMinAggregateInputType = {
   alerta_renda?: true
   solicitado_em?: true
   atualizado_em?: true
+  codigo?: true
+  valor_total?: true
 }
 
 export type SolicitacoesMaxAggregateInputType = {
@@ -148,6 +164,8 @@ export type SolicitacoesMaxAggregateInputType = {
   alerta_renda?: true
   solicitado_em?: true
   atualizado_em?: true
+  codigo?: true
+  valor_total?: true
 }
 
 export type SolicitacoesCountAggregateInputType = {
@@ -166,6 +184,8 @@ export type SolicitacoesCountAggregateInputType = {
   alerta_renda?: true
   solicitado_em?: true
   atualizado_em?: true
+  codigo?: true
+  valor_total?: true
   _all?: true
 }
 
@@ -271,6 +291,8 @@ export type SolicitacoesGroupByOutputType = {
   alerta_renda: boolean
   solicitado_em: Date
   atualizado_em: Date
+  codigo: number
+  valor_total: runtime.Decimal
   _count: SolicitacoesCountAggregateOutputType | null
   _avg: SolicitacoesAvgAggregateOutputType | null
   _sum: SolicitacoesSumAggregateOutputType | null
@@ -312,6 +334,8 @@ export type solicitacoesWhereInput = {
   alerta_renda?: Prisma.BoolFilter<"solicitacoes"> | boolean
   solicitado_em?: Prisma.DateTimeFilter<"solicitacoes"> | Date | string
   atualizado_em?: Prisma.DateTimeFilter<"solicitacoes"> | Date | string
+  codigo?: Prisma.IntFilter<"solicitacoes"> | number
+  valor_total?: Prisma.DecimalFilter<"solicitacoes"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.ComentariosListRelationFilter
   documentos?: Prisma.DocumentosListRelationFilter
   historico_status?: Prisma.Historico_statusListRelationFilter
@@ -338,6 +362,8 @@ export type solicitacoesOrderByWithRelationInput = {
   alerta_renda?: Prisma.SortOrder
   solicitado_em?: Prisma.SortOrder
   atualizado_em?: Prisma.SortOrder
+  codigo?: Prisma.SortOrder
+  valor_total?: Prisma.SortOrder
   comentarios?: Prisma.comentariosOrderByRelationAggregateInput
   documentos?: Prisma.documentosOrderByRelationAggregateInput
   historico_status?: Prisma.historico_statusOrderByRelationAggregateInput
@@ -350,6 +376,7 @@ export type solicitacoesOrderByWithRelationInput = {
 
 export type solicitacoesWhereUniqueInput = Prisma.AtLeast<{
   id?: string
+  codigo?: number
   AND?: Prisma.solicitacoesWhereInput | Prisma.solicitacoesWhereInput[]
   OR?: Prisma.solicitacoesWhereInput[]
   NOT?: Prisma.solicitacoesWhereInput | Prisma.solicitacoesWhereInput[]
@@ -367,6 +394,7 @@ export type solicitacoesWhereUniqueInput = Prisma.AtLeast<{
   alerta_renda?: Prisma.BoolFilter<"solicitacoes"> | boolean
   solicitado_em?: Prisma.DateTimeFilter<"solicitacoes"> | Date | string
   atualizado_em?: Prisma.DateTimeFilter<"solicitacoes"> | Date | string
+  valor_total?: Prisma.DecimalFilter<"solicitacoes"> | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.ComentariosListRelationFilter
   documentos?: Prisma.DocumentosListRelationFilter
   historico_status?: Prisma.Historico_statusListRelationFilter
@@ -375,7 +403,7 @@ export type solicitacoesWhereUniqueInput = Prisma.AtLeast<{
   usuarios_solicitacoes_analista_idTousuarios?: Prisma.XOR<Prisma.UsuarioNullableScalarRelationFilter, Prisma.UsuarioWhereInput> | null
   usuarios_solicitacoes_cliente_idTousuarios?: Prisma.XOR<Prisma.UsuarioScalarRelationFilter, Prisma.UsuarioWhereInput>
   modalidades?: Prisma.XOR<Prisma.ModalidadesScalarRelationFilter, Prisma.modalidadesWhereInput>
-}, "id">
+}, "id" | "codigo">
 
 export type solicitacoesOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
@@ -393,6 +421,8 @@ export type solicitacoesOrderByWithAggregationInput = {
   alerta_renda?: Prisma.SortOrder
   solicitado_em?: Prisma.SortOrder
   atualizado_em?: Prisma.SortOrder
+  codigo?: Prisma.SortOrder
+  valor_total?: Prisma.SortOrder
   _count?: Prisma.solicitacoesCountOrderByAggregateInput
   _avg?: Prisma.solicitacoesAvgOrderByAggregateInput
   _max?: Prisma.solicitacoesMaxOrderByAggregateInput
@@ -419,6 +449,8 @@ export type solicitacoesScalarWhereWithAggregatesInput = {
   alerta_renda?: Prisma.BoolWithAggregatesFilter<"solicitacoes"> | boolean
   solicitado_em?: Prisma.DateTimeWithAggregatesFilter<"solicitacoes"> | Date | string
   atualizado_em?: Prisma.DateTimeWithAggregatesFilter<"solicitacoes"> | Date | string
+  codigo?: Prisma.IntWithAggregatesFilter<"solicitacoes"> | number
+  valor_total?: Prisma.DecimalWithAggregatesFilter<"solicitacoes"> | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type solicitacoesCreateInput = {
@@ -434,6 +466,8 @@ export type solicitacoesCreateInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
@@ -460,6 +494,8 @@ export type solicitacoesUncheckedCreateInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosUncheckedCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusUncheckedCreateNestedManyWithoutSolicitacoesInput
@@ -480,6 +516,7 @@ export type solicitacoesUpdateInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
@@ -506,6 +543,8 @@ export type solicitacoesUncheckedUpdateInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  codigo?: Prisma.IntFieldUpdateOperationsInput | number
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUncheckedUpdateManyWithoutSolicitacoesNestedInput
@@ -529,6 +568,8 @@ export type solicitacoesCreateManyInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type solicitacoesUpdateManyMutationInput = {
@@ -544,6 +585,7 @@ export type solicitacoesUpdateManyMutationInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type solicitacoesUncheckedUpdateManyInput = {
@@ -562,6 +604,8 @@ export type solicitacoesUncheckedUpdateManyInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  codigo?: Prisma.IntFieldUpdateOperationsInput | number
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type SolicitacoesScalarRelationFilter = {
@@ -595,6 +639,8 @@ export type solicitacoesCountOrderByAggregateInput = {
   alerta_renda?: Prisma.SortOrder
   solicitado_em?: Prisma.SortOrder
   atualizado_em?: Prisma.SortOrder
+  codigo?: Prisma.SortOrder
+  valor_total?: Prisma.SortOrder
 }
 
 export type solicitacoesAvgOrderByAggregateInput = {
@@ -603,6 +649,8 @@ export type solicitacoesAvgOrderByAggregateInput = {
   renda_mensal?: Prisma.SortOrder
   taxa_juros?: Prisma.SortOrder
   valor_parcela?: Prisma.SortOrder
+  codigo?: Prisma.SortOrder
+  valor_total?: Prisma.SortOrder
 }
 
 export type solicitacoesMaxOrderByAggregateInput = {
@@ -621,6 +669,8 @@ export type solicitacoesMaxOrderByAggregateInput = {
   alerta_renda?: Prisma.SortOrder
   solicitado_em?: Prisma.SortOrder
   atualizado_em?: Prisma.SortOrder
+  codigo?: Prisma.SortOrder
+  valor_total?: Prisma.SortOrder
 }
 
 export type solicitacoesMinOrderByAggregateInput = {
@@ -639,6 +689,8 @@ export type solicitacoesMinOrderByAggregateInput = {
   alerta_renda?: Prisma.SortOrder
   solicitado_em?: Prisma.SortOrder
   atualizado_em?: Prisma.SortOrder
+  codigo?: Prisma.SortOrder
+  valor_total?: Prisma.SortOrder
 }
 
 export type solicitacoesSumOrderByAggregateInput = {
@@ -647,6 +699,8 @@ export type solicitacoesSumOrderByAggregateInput = {
   renda_mensal?: Prisma.SortOrder
   taxa_juros?: Prisma.SortOrder
   valor_parcela?: Prisma.SortOrder
+  codigo?: Prisma.SortOrder
+  valor_total?: Prisma.SortOrder
 }
 
 export type solicitacoesCreateNestedOneWithoutComentariosInput = {
@@ -862,6 +916,8 @@ export type solicitacoesCreateWithoutComentariosInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   documentos?: Prisma.documentosCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutSolicitacoesInput
@@ -887,6 +943,8 @@ export type solicitacoesUncheckedCreateWithoutComentariosInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   documentos?: Prisma.documentosUncheckedCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusUncheckedCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutSolicitacoesInput
@@ -922,6 +980,7 @@ export type solicitacoesUpdateWithoutComentariosInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   documentos?: Prisma.documentosUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutSolicitacoesNestedInput
@@ -947,6 +1006,8 @@ export type solicitacoesUncheckedUpdateWithoutComentariosInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  codigo?: Prisma.IntFieldUpdateOperationsInput | number
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   documentos?: Prisma.documentosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUncheckedUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutSolicitacoesNestedInput
@@ -966,6 +1027,8 @@ export type solicitacoesCreateWithoutDocumentosInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutSolicitacoesInput
@@ -991,6 +1054,8 @@ export type solicitacoesUncheckedCreateWithoutDocumentosInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusUncheckedCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutSolicitacoesInput
@@ -1026,6 +1091,7 @@ export type solicitacoesUpdateWithoutDocumentosInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutSolicitacoesNestedInput
@@ -1051,6 +1117,8 @@ export type solicitacoesUncheckedUpdateWithoutDocumentosInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  codigo?: Prisma.IntFieldUpdateOperationsInput | number
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUncheckedUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutSolicitacoesNestedInput
@@ -1070,6 +1138,8 @@ export type solicitacoesCreateWithoutHistorico_statusInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutSolicitacoesInput
@@ -1095,6 +1165,8 @@ export type solicitacoesUncheckedCreateWithoutHistorico_statusInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosUncheckedCreateNestedManyWithoutSolicitacoesInput
   pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutSolicitacoesInput
@@ -1130,6 +1202,7 @@ export type solicitacoesUpdateWithoutHistorico_statusInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutSolicitacoesNestedInput
@@ -1155,6 +1228,8 @@ export type solicitacoesUncheckedUpdateWithoutHistorico_statusInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  codigo?: Prisma.IntFieldUpdateOperationsInput | number
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutSolicitacoesNestedInput
@@ -1174,6 +1249,8 @@ export type solicitacoesCreateWithoutModalidadesInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
@@ -1198,6 +1275,8 @@ export type solicitacoesUncheckedCreateWithoutModalidadesInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosUncheckedCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusUncheckedCreateNestedManyWithoutSolicitacoesInput
@@ -1250,6 +1329,8 @@ export type solicitacoesScalarWhereInput = {
   alerta_renda?: Prisma.BoolFilter<"solicitacoes"> | boolean
   solicitado_em?: Prisma.DateTimeFilter<"solicitacoes"> | Date | string
   atualizado_em?: Prisma.DateTimeFilter<"solicitacoes"> | Date | string
+  codigo?: Prisma.IntFilter<"solicitacoes"> | number
+  valor_total?: Prisma.DecimalFilter<"solicitacoes"> | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type solicitacoesCreateWithoutPendenciasInput = {
@@ -1265,6 +1346,8 @@ export type solicitacoesCreateWithoutPendenciasInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
@@ -1290,6 +1373,8 @@ export type solicitacoesUncheckedCreateWithoutPendenciasInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosUncheckedCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusUncheckedCreateNestedManyWithoutSolicitacoesInput
@@ -1325,6 +1410,7 @@ export type solicitacoesUpdateWithoutPendenciasInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
@@ -1350,6 +1436,8 @@ export type solicitacoesUncheckedUpdateWithoutPendenciasInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  codigo?: Prisma.IntFieldUpdateOperationsInput | number
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUncheckedUpdateManyWithoutSolicitacoesNestedInput
@@ -1369,6 +1457,8 @@ export type solicitacoesCreateWithoutPropostasInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
@@ -1394,6 +1484,8 @@ export type solicitacoesUncheckedCreateWithoutPropostasInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosUncheckedCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusUncheckedCreateNestedManyWithoutSolicitacoesInput
@@ -1429,6 +1521,7 @@ export type solicitacoesUpdateWithoutPropostasInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
@@ -1454,6 +1547,8 @@ export type solicitacoesUncheckedUpdateWithoutPropostasInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  codigo?: Prisma.IntFieldUpdateOperationsInput | number
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUncheckedUpdateManyWithoutSolicitacoesNestedInput
@@ -1473,6 +1568,8 @@ export type solicitacoesCreateWithoutUsuarios_solicitacoes_analista_idTousuarios
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
@@ -1497,6 +1594,8 @@ export type solicitacoesUncheckedCreateWithoutUsuarios_solicitacoes_analista_idT
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosUncheckedCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusUncheckedCreateNestedManyWithoutSolicitacoesInput
@@ -1527,6 +1626,8 @@ export type solicitacoesCreateWithoutUsuarios_solicitacoes_cliente_idTousuariosI
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusCreateNestedManyWithoutSolicitacoesInput
@@ -1551,6 +1652,8 @@ export type solicitacoesUncheckedCreateWithoutUsuarios_solicitacoes_cliente_idTo
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutSolicitacoesInput
   documentos?: Prisma.documentosUncheckedCreateNestedManyWithoutSolicitacoesInput
   historico_status?: Prisma.historico_statusUncheckedCreateNestedManyWithoutSolicitacoesInput
@@ -1615,6 +1718,8 @@ export type solicitacoesCreateManyModalidadesInput = {
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type solicitacoesUpdateWithoutModalidadesInput = {
@@ -1630,6 +1735,7 @@ export type solicitacoesUpdateWithoutModalidadesInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
@@ -1654,6 +1760,8 @@ export type solicitacoesUncheckedUpdateWithoutModalidadesInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  codigo?: Prisma.IntFieldUpdateOperationsInput | number
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUncheckedUpdateManyWithoutSolicitacoesNestedInput
@@ -1676,6 +1784,8 @@ export type solicitacoesUncheckedUpdateManyWithoutModalidadesInput = {
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  codigo?: Prisma.IntFieldUpdateOperationsInput | number
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type solicitacoesCreateManyUsuarios_solicitacoes_analista_idTousuariosInput = {
@@ -1693,6 +1803,8 @@ export type solicitacoesCreateManyUsuarios_solicitacoes_analista_idTousuariosInp
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type solicitacoesCreateManyUsuarios_solicitacoes_cliente_idTousuariosInput = {
@@ -1710,6 +1822,8 @@ export type solicitacoesCreateManyUsuarios_solicitacoes_cliente_idTousuariosInpu
   alerta_renda: boolean
   solicitado_em?: Date | string
   atualizado_em?: Date | string
+  codigo?: number
+  valor_total: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type solicitacoesUpdateWithoutUsuarios_solicitacoes_analista_idTousuariosInput = {
@@ -1725,6 +1839,7 @@ export type solicitacoesUpdateWithoutUsuarios_solicitacoes_analista_idTousuarios
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
@@ -1749,6 +1864,8 @@ export type solicitacoesUncheckedUpdateWithoutUsuarios_solicitacoes_analista_idT
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  codigo?: Prisma.IntFieldUpdateOperationsInput | number
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUncheckedUpdateManyWithoutSolicitacoesNestedInput
@@ -1771,6 +1888,8 @@ export type solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_analista
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  codigo?: Prisma.IntFieldUpdateOperationsInput | number
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 export type solicitacoesUpdateWithoutUsuarios_solicitacoes_cliente_idTousuariosInput = {
@@ -1786,6 +1905,7 @@ export type solicitacoesUpdateWithoutUsuarios_solicitacoes_cliente_idTousuariosI
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUpdateManyWithoutSolicitacoesNestedInput
@@ -1810,6 +1930,8 @@ export type solicitacoesUncheckedUpdateWithoutUsuarios_solicitacoes_cliente_idTo
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  codigo?: Prisma.IntFieldUpdateOperationsInput | number
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   documentos?: Prisma.documentosUncheckedUpdateManyWithoutSolicitacoesNestedInput
   historico_status?: Prisma.historico_statusUncheckedUpdateManyWithoutSolicitacoesNestedInput
@@ -1832,6 +1954,8 @@ export type solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_cliente_
   alerta_renda?: Prisma.BoolFieldUpdateOperationsInput | boolean
   solicitado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   atualizado_em?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  codigo?: Prisma.IntFieldUpdateOperationsInput | number
+  valor_total?: Prisma.DecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
 
@@ -1908,6 +2032,8 @@ export type solicitacoesSelect<ExtArgs extends runtime.Types.Extensions.Internal
   alerta_renda?: boolean
   solicitado_em?: boolean
   atualizado_em?: boolean
+  codigo?: boolean
+  valor_total?: boolean
   comentarios?: boolean | Prisma.solicitacoes$comentariosArgs<ExtArgs>
   documentos?: boolean | Prisma.solicitacoes$documentosArgs<ExtArgs>
   historico_status?: boolean | Prisma.solicitacoes$historico_statusArgs<ExtArgs>
@@ -1935,6 +2061,8 @@ export type solicitacoesSelectCreateManyAndReturn<ExtArgs extends runtime.Types.
   alerta_renda?: boolean
   solicitado_em?: boolean
   atualizado_em?: boolean
+  codigo?: boolean
+  valor_total?: boolean
   usuarios_solicitacoes_analista_idTousuarios?: boolean | Prisma.solicitacoes$usuarios_solicitacoes_analista_idTousuariosArgs<ExtArgs>
   usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   modalidades?: boolean | Prisma.modalidadesDefaultArgs<ExtArgs>
@@ -1956,6 +2084,8 @@ export type solicitacoesSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.
   alerta_renda?: boolean
   solicitado_em?: boolean
   atualizado_em?: boolean
+  codigo?: boolean
+  valor_total?: boolean
   usuarios_solicitacoes_analista_idTousuarios?: boolean | Prisma.solicitacoes$usuarios_solicitacoes_analista_idTousuariosArgs<ExtArgs>
   usuarios_solicitacoes_cliente_idTousuarios?: boolean | Prisma.UsuarioDefaultArgs<ExtArgs>
   modalidades?: boolean | Prisma.modalidadesDefaultArgs<ExtArgs>
@@ -1977,9 +2107,11 @@ export type solicitacoesSelectScalar = {
   alerta_renda?: boolean
   solicitado_em?: boolean
   atualizado_em?: boolean
+  codigo?: boolean
+  valor_total?: boolean
 }
 
-export type solicitacoesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cliente_id" | "analista_id" | "modalidade_id" | "status" | "risco" | "valor_solicitado" | "numero_parcelas" | "finalidade" | "renda_mensal" | "taxa_juros" | "valor_parcela" | "alerta_renda" | "solicitado_em" | "atualizado_em", ExtArgs["result"]["solicitacoes"]>
+export type solicitacoesOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "cliente_id" | "analista_id" | "modalidade_id" | "status" | "risco" | "valor_solicitado" | "numero_parcelas" | "finalidade" | "renda_mensal" | "taxa_juros" | "valor_parcela" | "alerta_renda" | "solicitado_em" | "atualizado_em" | "codigo" | "valor_total", ExtArgs["result"]["solicitacoes"]>
 export type solicitacoesInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   comentarios?: boolean | Prisma.solicitacoes$comentariosArgs<ExtArgs>
   documentos?: boolean | Prisma.solicitacoes$documentosArgs<ExtArgs>
@@ -2030,6 +2162,8 @@ export type $solicitacoesPayload<ExtArgs extends runtime.Types.Extensions.Intern
     alerta_renda: boolean
     solicitado_em: Date
     atualizado_em: Date
+    codigo: number
+    valor_total: runtime.Decimal
   }, ExtArgs["result"]["solicitacoes"]>
   composites: {}
 }
@@ -2476,6 +2610,8 @@ export interface solicitacoesFieldRefs {
   readonly alerta_renda: Prisma.FieldRef<"solicitacoes", 'Boolean'>
   readonly solicitado_em: Prisma.FieldRef<"solicitacoes", 'DateTime'>
   readonly atualizado_em: Prisma.FieldRef<"solicitacoes", 'DateTime'>
+  readonly codigo: Prisma.FieldRef<"solicitacoes", 'Int'>
+  readonly valor_total: Prisma.FieldRef<"solicitacoes", 'Decimal'>
 }
     
 

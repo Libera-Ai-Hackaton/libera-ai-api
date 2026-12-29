@@ -13,3 +13,7 @@ export function calcularParcela(valor: Decimal, taxaMensal: Decimal, parcelas: n
 export function excedeLimiteRenda(parcela: Decimal, renda: Decimal): boolean {
   return parcela.gt(renda.mul(LIMITE_COMPROMETIMENTO));
 }
+
+export function calcularValorTotal(parcela: Decimal, parcelas: number): Decimal {
+  return parcela.mul(parcelas);
+}

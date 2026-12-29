@@ -6,15 +6,20 @@ import {
   MudancaStatus,
   NovaSolicitacao,
   Solicitacao,
+  SolicitacaoDetalhada,
   SolicitacaoRepository,
 } from '../domain/solicitacao.repository.js';
 import { Risco, StatusSolicitacao } from '../domain/status.js';
+import { CpfCriptoService } from '../../usuarios/infrastructure/cpf-cripto.service.js';
 
 const decimal = (v: { toString(): string }) => new Decimal(v.toString());
 
 @Injectable()
 export class PrismaSolicitacaoRepository extends SolicitacaoRepository {
-  constructor(private readonly prisma: PrismaService) {
+  constructor(
+    private readonly prisma: PrismaService,
+    private readonly cpfCripto: CpfCriptoService,
+  ) {
     super();
   }
 
@@ -32,6 +37,7 @@ export class PrismaSolicitacaoRepository extends SolicitacaoRepository {
           taxa_juros: d.taxaJuros.toFixed(6),
           valor_parcela: d.valorParcela.toFixed(2),
           alerta_renda: d.alertaRenda,
+          valor_total: d.valorTotal.toFixed(2),
         },
       });
       await tx.historico_status.create({
@@ -53,8 +59,12 @@ export class PrismaSolicitacaoRepository extends SolicitacaoRepository {
 
   async listar(f: Filtros) {
     const where = {
-      // Sem filtro de status, as canceladas ficam de fora.
-      status: f.status?.length ? { in: f.status } : { not: StatusSolicitacao.CANCELADA },
+      codigo: f.codigo,
+      status: f.status?.length
+        ? { in: f.status }
+        : f.codigo
+          ? undefined
+          : { not: StatusSolicitacao.CANCELADA },
       risco: f.risco,
       modalidade_id: f.modalidadeId,
       cliente_id: f.clienteId,
@@ -80,7 +90,7 @@ export class PrismaSolicitacaoRepository extends SolicitacaoRepository {
     return { itens: rows.map((r) => this.paraDominio(r)), total };
   }
 
-  // atualizado_em é preenchido pelo trigger trg_solicitacoes_atualizado_em.
+
   async atribuirAnalista(id: string, analistaId: string) {
     await this.prisma.solicitacoes.update({ where: { id }, data: { analista_id: analistaId } });
   }
@@ -113,11 +123,11 @@ export class PrismaSolicitacaoRepository extends SolicitacaoRepository {
     const m = await this.prisma.modalidades.findUnique({ where: { id } });
     return m
       ? {
-          taxaMensal: decimal(m.taxa_mensal),
-          valorMinimo: decimal(m.valor_minimo),
-          valorMaximo: decimal(m.valor_maximo),
-          prazoMaximoMeses: m.prazo_maximo_meses,
-        }
+        taxaMensal: decimal(m.taxa_mensal),
+        valorMinimo: decimal(m.valor_minimo),
+        valorMaximo: decimal(m.valor_maximo),
+        prazoMaximoMeses: m.prazo_maximo_meses,
+      }
       : null;
   }
 
@@ -145,6 +155,42 @@ export class PrismaSolicitacaoRepository extends SolicitacaoRepository {
       alertaRenda: r.alerta_renda,
       solicitadoEm: r.solicitado_em,
       atualizadoEm: r.atualizado_em,
+      codigo: r.codigo,
+      valorTotal: decimal(r.valor_total),
+    };
+  }
+
+  async detalhar(s: Solicitacao): Promise<SolicitacaoDetalhada> {
+    const [cliente, modalidade, analista] = await Promise.all([
+      this.prisma.usuario.findUniqueOrThrow({
+        where: { id: s.clienteId },
+        select: { nome: true, email: true, cpfCifrado: true, dataNascimento: true },
+      }),
+      this.prisma.modalidades.findUniqueOrThrow({
+        where: { id: s.modalidadeId },
+        select: { nome: true },
+      }),
+      s.analistaId
+        ? this.prisma.usuario.findUnique({
+          where: { id: s.analistaId },
+          select: { nome: true },
+        })
+        : null,
+    ]);
+
+    const { cpfCifrado, ...dados } = cliente;
+    const digitos = cpfCifrado
+      ? this.cpfCripto.decifrar(cpfCifrado).replace(/\D/g, '')
+      : null;
+
+    return {
+      ...s,
+      cliente: {
+        ...dados,
+        cpf: digitos ? `***.${digitos.slice(3, 6)}.${digitos.slice(6, 9)}-**` : null,
+      },
+      modalidade,
+      analista,
     };
   }
 }

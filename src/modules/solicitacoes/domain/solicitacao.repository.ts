@@ -17,6 +17,8 @@ export interface Solicitacao {
   alertaRenda: boolean;
   solicitadoEm: Date;
   atualizadoEm: Date;
+  codigo: number;
+  valorTotal: Decimal;
 }
 
 export type NovaSolicitacao = Pick<
@@ -30,6 +32,7 @@ export type NovaSolicitacao = Pick<
   | 'taxaJuros'
   | 'valorParcela'
   | 'alertaRenda'
+  | 'valorTotal'
 >;
 
 export interface Filtros {
@@ -49,6 +52,7 @@ export interface Filtros {
   solicitadoAte?: Date;
   pagina: number;
   limite: number;
+  codigo?: number;
 }
 
 export interface MudancaStatus {
@@ -59,14 +63,24 @@ export interface MudancaStatus {
   observacao?: string;
 }
 
+export interface SolicitacaoDetalhada extends Solicitacao {
+  cliente: {
+    nome: string;
+    email: string;
+    cpf: string | null;
+    dataNascimento: Date | null;
+  };
+  modalidade: { nome: string };
+  analista: { nome: string } | null;
+}
+
 export abstract class SolicitacaoRepository {
-  /** Grava a solicitação e o primeiro histórico na mesma transação. */
   abstract criar(dados: NovaSolicitacao): Promise<Solicitacao>;
   abstract buscarPorId(id: string): Promise<Solicitacao | null>;
   abstract listar(filtros: Filtros): Promise<{ itens: Solicitacao[]; total: number }>;
   abstract atribuirAnalista(id: string, analistaId: string): Promise<void>;
   abstract definirRisco(id: string, risco: Risco): Promise<void>;
-  /** Retorna false se o status já tinha mudado (concorrência). */
+  abstract detalhar(solicitacao: Solicitacao): Promise<SolicitacaoDetalhada>
   abstract mudarStatus(mudanca: MudancaStatus): Promise<boolean>;
 
   abstract buscarModalidade(id: string): Promise<{

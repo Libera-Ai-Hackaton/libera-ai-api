@@ -10,6 +10,6 @@ import { EmailModule } from '../email/email.module';
   imports: [PrismaModule, EmailModule],
   controllers: [ClientesController, AnalistasController],
   providers: [UsuariosService, CpfCriptoService],
-  exports: [UsuariosService],
+  exports: [UsuariosService, CpfCriptoService],
 })
 export class UsuariosModule {}

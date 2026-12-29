@@ -8,7 +8,7 @@ import {
 import { Decimal } from 'decimal.js';
 import { Filtros, Solicitacao, SolicitacaoRepository } from '../domain/solicitacao.repository.js';
 import { estadoFinal, podeTransicionar, Risco, StatusSolicitacao } from '../domain/status.js';
-import { calcularParcela, excedeLimiteRenda } from '../domain/tabela-price.js';
+import { calcularParcela, calcularValorTotal, excedeLimiteRenda } from '../domain/tabela-price.js';
 
 export interface Ator {
   id: string;
@@ -25,7 +25,7 @@ export interface DadosCriacao {
 
 @Injectable()
 export class SolicitacoesService {
-  constructor(private readonly repo: SolicitacaoRepository) {}
+  constructor(private readonly repo: SolicitacaoRepository) { }
 
   async criar(ator: Ator, dados: DadosCriacao) {
     if (ator.perfil !== 'CLIENT') {
@@ -61,6 +61,7 @@ export class SolicitacoesService {
       taxaJuros: modalidade.taxaMensal,
       valorParcela,
       alertaRenda: excedeLimiteRenda(valorParcela, renda),
+      valorTotal: calcularValorTotal(valorParcela, dados.numeroParcelas),
     });
   }
 
@@ -132,5 +133,10 @@ export class SolicitacoesService {
       throw new ConflictException(`Solicitação ${solicitacao.status} não pode ser alterada`);
     }
     return solicitacao;
+  }
+
+  async detalhar(ator: Ator, id: string) {
+    const solicitacao = await this.buscarPorId(ator, id);
+    return this.repo.detalhar(solicitacao);
   }
 }

@@ -66,6 +66,10 @@ export class FiltrosDto {
   @IsEnum(StatusSolicitacao, { each: true })
   status?: StatusSolicitacao[];
 
+  @ApiPropertyOptional({ example: 1000 })
+  @IsOptional() @Type(() => Number) @IsInt() @Min(1000)
+  codigo?: number;
+
   @ApiPropertyOptional({ enum: Risco }) @IsOptional() @IsEnum(Risco) risco?: Risco;
   @ApiPropertyOptional() @IsOptional() @IsUUID() modalidadeId?: string;
   @ApiPropertyOptional() @IsOptional() @IsUUID() clienteId?: string;
