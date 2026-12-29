@@ -46,6 +46,7 @@ export type UsuarioMinAggregateOutputType = {
   salario: runtime.Decimal | null
   ativo: boolean | null
   criadoEm: Date | null
+  deveTrocarSenha: boolean | null
 }
 
 export type UsuarioMaxAggregateOutputType = {
@@ -60,6 +61,7 @@ export type UsuarioMaxAggregateOutputType = {
   salario: runtime.Decimal | null
   ativo: boolean | null
   criadoEm: Date | null
+  deveTrocarSenha: boolean | null
 }
 
 export type UsuarioCountAggregateOutputType = {
@@ -74,6 +76,7 @@ export type UsuarioCountAggregateOutputType = {
   salario: number
   ativo: number
   criadoEm: number
+  deveTrocarSenha: number
   _all: number
 }
 
@@ -98,6 +101,7 @@ export type UsuarioMinAggregateInputType = {
   salario?: true
   ativo?: true
   criadoEm?: true
+  deveTrocarSenha?: true
 }
 
 export type UsuarioMaxAggregateInputType = {
@@ -112,6 +116,7 @@ export type UsuarioMaxAggregateInputType = {
   salario?: true
   ativo?: true
   criadoEm?: true
+  deveTrocarSenha?: true
 }
 
 export type UsuarioCountAggregateInputType = {
@@ -126,6 +131,7 @@ export type UsuarioCountAggregateInputType = {
   salario?: true
   ativo?: true
   criadoEm?: true
+  deveTrocarSenha?: true
   _all?: true
 }
 
@@ -227,6 +233,7 @@ export type UsuarioGroupByOutputType = {
   salario: runtime.Decimal | null
   ativo: boolean
   criadoEm: Date
+  deveTrocarSenha: boolean
   _count: UsuarioCountAggregateOutputType | null
   _avg: UsuarioAvgAggregateOutputType | null
   _sum: UsuarioSumAggregateOutputType | null
@@ -264,11 +271,13 @@ export type UsuarioWhereInput = {
   salario?: Prisma.DecimalNullableFilter<"Usuario"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFilter<"Usuario"> | boolean
   criadoEm?: Prisma.DateTimeFilter<"Usuario"> | Date | string
+  deveTrocarSenha?: Prisma.BoolFilter<"Usuario"> | boolean
   comentarios?: Prisma.ComentariosListRelationFilter
   historicoStatus?: Prisma.Historico_statusListRelationFilter
   pendencias?: Prisma.PendenciasListRelationFilter
   solicitacoesAnalista?: Prisma.SolicitacoesListRelationFilter
   solicitacoesCliente?: Prisma.SolicitacoesListRelationFilter
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaListRelationFilter
 }
 
 export type UsuarioOrderByWithRelationInput = {
@@ -283,11 +292,13 @@ export type UsuarioOrderByWithRelationInput = {
   salario?: Prisma.SortOrderInput | Prisma.SortOrder
   ativo?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
+  deveTrocarSenha?: Prisma.SortOrder
   comentarios?: Prisma.comentariosOrderByRelationAggregateInput
   historicoStatus?: Prisma.historico_statusOrderByRelationAggregateInput
   pendencias?: Prisma.pendenciasOrderByRelationAggregateInput
   solicitacoesAnalista?: Prisma.solicitacoesOrderByRelationAggregateInput
   solicitacoesCliente?: Prisma.solicitacoesOrderByRelationAggregateInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaOrderByRelationAggregateInput
 }
 
 export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
@@ -305,11 +316,13 @@ export type UsuarioWhereUniqueInput = Prisma.AtLeast<{
   salario?: Prisma.DecimalNullableFilter<"Usuario"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFilter<"Usuario"> | boolean
   criadoEm?: Prisma.DateTimeFilter<"Usuario"> | Date | string
+  deveTrocarSenha?: Prisma.BoolFilter<"Usuario"> | boolean
   comentarios?: Prisma.ComentariosListRelationFilter
   historicoStatus?: Prisma.Historico_statusListRelationFilter
   pendencias?: Prisma.PendenciasListRelationFilter
   solicitacoesAnalista?: Prisma.SolicitacoesListRelationFilter
   solicitacoesCliente?: Prisma.SolicitacoesListRelationFilter
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaListRelationFilter
 }, "id" | "cpfHash" | "email">
 
 export type UsuarioOrderByWithAggregationInput = {
@@ -324,6 +337,7 @@ export type UsuarioOrderByWithAggregationInput = {
   salario?: Prisma.SortOrderInput | Prisma.SortOrder
   ativo?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
+  deveTrocarSenha?: Prisma.SortOrder
   _count?: Prisma.UsuarioCountOrderByAggregateInput
   _avg?: Prisma.UsuarioAvgOrderByAggregateInput
   _max?: Prisma.UsuarioMaxOrderByAggregateInput
@@ -346,6 +360,7 @@ export type UsuarioScalarWhereWithAggregatesInput = {
   salario?: Prisma.DecimalNullableWithAggregatesFilter<"Usuario"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolWithAggregatesFilter<"Usuario"> | boolean
   criadoEm?: Prisma.DateTimeWithAggregatesFilter<"Usuario"> | Date | string
+  deveTrocarSenha?: Prisma.BoolWithAggregatesFilter<"Usuario"> | boolean
 }
 
 export type UsuarioCreateInput = {
@@ -360,11 +375,13 @@ export type UsuarioCreateInput = {
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: boolean
   criadoEm?: Date | string
+  deveTrocarSenha?: boolean
   comentarios?: Prisma.comentariosCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
   solicitacoesCliente?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_cliente_idTousuariosInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateInput = {
@@ -379,11 +396,13 @@ export type UsuarioUncheckedCreateInput = {
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: boolean
   criadoEm?: Date | string
+  deveTrocarSenha?: boolean
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusUncheckedCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
   solicitacoesCliente?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_cliente_idTousuariosInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUpdateInput = {
@@ -398,11 +417,13 @@ export type UsuarioUpdateInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   comentarios?: Prisma.comentariosUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
   solicitacoesCliente?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_cliente_idTousuariosNestedInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateInput = {
@@ -417,11 +438,13 @@ export type UsuarioUncheckedUpdateInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUncheckedUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
   solicitacoesCliente?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_cliente_idTousuariosNestedInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateManyInput = {
@@ -436,6 +459,7 @@ export type UsuarioCreateManyInput = {
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: boolean
   criadoEm?: Date | string
+  deveTrocarSenha?: boolean
 }
 
 export type UsuarioUpdateManyMutationInput = {
@@ -450,6 +474,7 @@ export type UsuarioUpdateManyMutationInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type UsuarioUncheckedUpdateManyInput = {
@@ -464,6 +489,7 @@ export type UsuarioUncheckedUpdateManyInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
 }
 
 export type UsuarioScalarRelationFilter = {
@@ -488,6 +514,7 @@ export type UsuarioCountOrderByAggregateInput = {
   salario?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
+  deveTrocarSenha?: Prisma.SortOrder
 }
 
 export type UsuarioAvgOrderByAggregateInput = {
@@ -506,6 +533,7 @@ export type UsuarioMaxOrderByAggregateInput = {
   salario?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
+  deveTrocarSenha?: Prisma.SortOrder
 }
 
 export type UsuarioMinOrderByAggregateInput = {
@@ -520,6 +548,7 @@ export type UsuarioMinOrderByAggregateInput = {
   salario?: Prisma.SortOrder
   ativo?: Prisma.SortOrder
   criadoEm?: Prisma.SortOrder
+  deveTrocarSenha?: Prisma.SortOrder
 }
 
 export type UsuarioSumOrderByAggregateInput = {
@@ -608,6 +637,20 @@ export type NullableDecimalFieldUpdateOperationsInput = {
   divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
 }
 
+export type UsuarioCreateNestedOneWithoutTokensSenhaInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutTokensSenhaInput, Prisma.UsuarioUncheckedCreateWithoutTokensSenhaInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutTokensSenhaInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+}
+
+export type UsuarioUpdateOneRequiredWithoutTokensSenhaNestedInput = {
+  create?: Prisma.XOR<Prisma.UsuarioCreateWithoutTokensSenhaInput, Prisma.UsuarioUncheckedCreateWithoutTokensSenhaInput>
+  connectOrCreate?: Prisma.UsuarioCreateOrConnectWithoutTokensSenhaInput
+  upsert?: Prisma.UsuarioUpsertWithoutTokensSenhaInput
+  connect?: Prisma.UsuarioWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UsuarioUpdateToOneWithWhereWithoutTokensSenhaInput, Prisma.UsuarioUpdateWithoutTokensSenhaInput>, Prisma.UsuarioUncheckedUpdateWithoutTokensSenhaInput>
+}
+
 export type UsuarioCreateWithoutComentariosInput = {
   id?: string
   nome: string
@@ -620,10 +663,12 @@ export type UsuarioCreateWithoutComentariosInput = {
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: boolean
   criadoEm?: Date | string
+  deveTrocarSenha?: boolean
   historicoStatus?: Prisma.historico_statusCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
   solicitacoesCliente?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_cliente_idTousuariosInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutComentariosInput = {
@@ -638,10 +683,12 @@ export type UsuarioUncheckedCreateWithoutComentariosInput = {
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: boolean
   criadoEm?: Date | string
+  deveTrocarSenha?: boolean
   historicoStatus?: Prisma.historico_statusUncheckedCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
   solicitacoesCliente?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_cliente_idTousuariosInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutComentariosInput = {
@@ -672,10 +719,12 @@ export type UsuarioUpdateWithoutComentariosInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   historicoStatus?: Prisma.historico_statusUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
   solicitacoesCliente?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_cliente_idTousuariosNestedInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutComentariosInput = {
@@ -690,10 +739,12 @@ export type UsuarioUncheckedUpdateWithoutComentariosInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   historicoStatus?: Prisma.historico_statusUncheckedUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
   solicitacoesCliente?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_cliente_idTousuariosNestedInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateWithoutHistoricoStatusInput = {
@@ -708,10 +759,12 @@ export type UsuarioCreateWithoutHistoricoStatusInput = {
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: boolean
   criadoEm?: Date | string
+  deveTrocarSenha?: boolean
   comentarios?: Prisma.comentariosCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
   solicitacoesCliente?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_cliente_idTousuariosInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutHistoricoStatusInput = {
@@ -726,10 +779,12 @@ export type UsuarioUncheckedCreateWithoutHistoricoStatusInput = {
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: boolean
   criadoEm?: Date | string
+  deveTrocarSenha?: boolean
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
   solicitacoesCliente?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_cliente_idTousuariosInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutHistoricoStatusInput = {
@@ -760,10 +815,12 @@ export type UsuarioUpdateWithoutHistoricoStatusInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   comentarios?: Prisma.comentariosUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
   solicitacoesCliente?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_cliente_idTousuariosNestedInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutHistoricoStatusInput = {
@@ -778,10 +835,12 @@ export type UsuarioUncheckedUpdateWithoutHistoricoStatusInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
   solicitacoesCliente?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_cliente_idTousuariosNestedInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateWithoutPendenciasInput = {
@@ -796,10 +855,12 @@ export type UsuarioCreateWithoutPendenciasInput = {
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: boolean
   criadoEm?: Date | string
+  deveTrocarSenha?: boolean
   comentarios?: Prisma.comentariosCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
   solicitacoesCliente?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_cliente_idTousuariosInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutPendenciasInput = {
@@ -814,10 +875,12 @@ export type UsuarioUncheckedCreateWithoutPendenciasInput = {
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: boolean
   criadoEm?: Date | string
+  deveTrocarSenha?: boolean
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusUncheckedCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
   solicitacoesCliente?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_cliente_idTousuariosInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutPendenciasInput = {
@@ -848,10 +911,12 @@ export type UsuarioUpdateWithoutPendenciasInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   comentarios?: Prisma.comentariosUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
   solicitacoesCliente?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_cliente_idTousuariosNestedInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutPendenciasInput = {
@@ -866,10 +931,12 @@ export type UsuarioUncheckedUpdateWithoutPendenciasInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUncheckedUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
   solicitacoesCliente?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_cliente_idTousuariosNestedInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioCreateWithoutSolicitacoesAnalistaInput = {
@@ -884,10 +951,12 @@ export type UsuarioCreateWithoutSolicitacoesAnalistaInput = {
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: boolean
   criadoEm?: Date | string
+  deveTrocarSenha?: boolean
   comentarios?: Prisma.comentariosCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutUsuariosInput
   solicitacoesCliente?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_cliente_idTousuariosInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutSolicitacoesAnalistaInput = {
@@ -902,10 +971,12 @@ export type UsuarioUncheckedCreateWithoutSolicitacoesAnalistaInput = {
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: boolean
   criadoEm?: Date | string
+  deveTrocarSenha?: boolean
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusUncheckedCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutUsuariosInput
   solicitacoesCliente?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_cliente_idTousuariosInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutSolicitacoesAnalistaInput = {
@@ -925,10 +996,12 @@ export type UsuarioCreateWithoutSolicitacoesClienteInput = {
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: boolean
   criadoEm?: Date | string
+  deveTrocarSenha?: boolean
   comentarios?: Prisma.comentariosCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioUncheckedCreateWithoutSolicitacoesClienteInput = {
@@ -943,10 +1016,12 @@ export type UsuarioUncheckedCreateWithoutSolicitacoesClienteInput = {
   salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: boolean
   criadoEm?: Date | string
+  deveTrocarSenha?: boolean
   comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutUsuariosInput
   historicoStatus?: Prisma.historico_statusUncheckedCreateNestedManyWithoutUsuariosInput
   pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutUsuariosInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUncheckedCreateNestedManyWithoutUsuarioInput
 }
 
 export type UsuarioCreateOrConnectWithoutSolicitacoesClienteInput = {
@@ -977,10 +1052,12 @@ export type UsuarioUpdateWithoutSolicitacoesAnalistaInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   comentarios?: Prisma.comentariosUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutUsuariosNestedInput
   solicitacoesCliente?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_cliente_idTousuariosNestedInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutSolicitacoesAnalistaInput = {
@@ -995,10 +1072,12 @@ export type UsuarioUncheckedUpdateWithoutSolicitacoesAnalistaInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUncheckedUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutUsuariosNestedInput
   solicitacoesCliente?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_cliente_idTousuariosNestedInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUncheckedUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUpsertWithoutSolicitacoesClienteInput = {
@@ -1024,10 +1103,12 @@ export type UsuarioUpdateWithoutSolicitacoesClienteInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   comentarios?: Prisma.comentariosUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUpdateManyWithoutUsuarioNestedInput
 }
 
 export type UsuarioUncheckedUpdateWithoutSolicitacoesClienteInput = {
@@ -1042,10 +1123,108 @@ export type UsuarioUncheckedUpdateWithoutSolicitacoesClienteInput = {
   salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
   ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
   criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
   comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutUsuariosNestedInput
   historicoStatus?: Prisma.historico_statusUncheckedUpdateManyWithoutUsuariosNestedInput
   pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutUsuariosNestedInput
   solicitacoesAnalista?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
+  tokensSenha?: Prisma.TokenRedefinicaoSenhaUncheckedUpdateManyWithoutUsuarioNestedInput
+}
+
+export type UsuarioCreateWithoutTokensSenhaInput = {
+  id?: string
+  nome: string
+  cpfCifrado?: string | null
+  cpfHash?: string | null
+  email: string
+  senhaHash: string
+  perfil: string
+  dataNascimento?: Date | string | null
+  salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ativo?: boolean
+  criadoEm?: Date | string
+  deveTrocarSenha?: boolean
+  comentarios?: Prisma.comentariosCreateNestedManyWithoutUsuariosInput
+  historicoStatus?: Prisma.historico_statusCreateNestedManyWithoutUsuariosInput
+  pendencias?: Prisma.pendenciasCreateNestedManyWithoutUsuariosInput
+  solicitacoesAnalista?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
+  solicitacoesCliente?: Prisma.solicitacoesCreateNestedManyWithoutUsuarios_solicitacoes_cliente_idTousuariosInput
+}
+
+export type UsuarioUncheckedCreateWithoutTokensSenhaInput = {
+  id?: string
+  nome: string
+  cpfCifrado?: string | null
+  cpfHash?: string | null
+  email: string
+  senhaHash: string
+  perfil: string
+  dataNascimento?: Date | string | null
+  salario?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ativo?: boolean
+  criadoEm?: Date | string
+  deveTrocarSenha?: boolean
+  comentarios?: Prisma.comentariosUncheckedCreateNestedManyWithoutUsuariosInput
+  historicoStatus?: Prisma.historico_statusUncheckedCreateNestedManyWithoutUsuariosInput
+  pendencias?: Prisma.pendenciasUncheckedCreateNestedManyWithoutUsuariosInput
+  solicitacoesAnalista?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_analista_idTousuariosInput
+  solicitacoesCliente?: Prisma.solicitacoesUncheckedCreateNestedManyWithoutUsuarios_solicitacoes_cliente_idTousuariosInput
+}
+
+export type UsuarioCreateOrConnectWithoutTokensSenhaInput = {
+  where: Prisma.UsuarioWhereUniqueInput
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutTokensSenhaInput, Prisma.UsuarioUncheckedCreateWithoutTokensSenhaInput>
+}
+
+export type UsuarioUpsertWithoutTokensSenhaInput = {
+  update: Prisma.XOR<Prisma.UsuarioUpdateWithoutTokensSenhaInput, Prisma.UsuarioUncheckedUpdateWithoutTokensSenhaInput>
+  create: Prisma.XOR<Prisma.UsuarioCreateWithoutTokensSenhaInput, Prisma.UsuarioUncheckedCreateWithoutTokensSenhaInput>
+  where?: Prisma.UsuarioWhereInput
+}
+
+export type UsuarioUpdateToOneWithWhereWithoutTokensSenhaInput = {
+  where?: Prisma.UsuarioWhereInput
+  data: Prisma.XOR<Prisma.UsuarioUpdateWithoutTokensSenhaInput, Prisma.UsuarioUncheckedUpdateWithoutTokensSenhaInput>
+}
+
+export type UsuarioUpdateWithoutTokensSenhaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cpfCifrado?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cpfHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
+  perfil?: Prisma.StringFieldUpdateOperationsInput | string
+  dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  comentarios?: Prisma.comentariosUpdateManyWithoutUsuariosNestedInput
+  historicoStatus?: Prisma.historico_statusUpdateManyWithoutUsuariosNestedInput
+  pendencias?: Prisma.pendenciasUpdateManyWithoutUsuariosNestedInput
+  solicitacoesAnalista?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
+  solicitacoesCliente?: Prisma.solicitacoesUpdateManyWithoutUsuarios_solicitacoes_cliente_idTousuariosNestedInput
+}
+
+export type UsuarioUncheckedUpdateWithoutTokensSenhaInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  nome?: Prisma.StringFieldUpdateOperationsInput | string
+  cpfCifrado?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  cpfHash?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  senhaHash?: Prisma.StringFieldUpdateOperationsInput | string
+  perfil?: Prisma.StringFieldUpdateOperationsInput | string
+  dataNascimento?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  salario?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  ativo?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  criadoEm?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deveTrocarSenha?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  comentarios?: Prisma.comentariosUncheckedUpdateManyWithoutUsuariosNestedInput
+  historicoStatus?: Prisma.historico_statusUncheckedUpdateManyWithoutUsuariosNestedInput
+  pendencias?: Prisma.pendenciasUncheckedUpdateManyWithoutUsuariosNestedInput
+  solicitacoesAnalista?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_analista_idTousuariosNestedInput
+  solicitacoesCliente?: Prisma.solicitacoesUncheckedUpdateManyWithoutUsuarios_solicitacoes_cliente_idTousuariosNestedInput
 }
 
 
@@ -1059,6 +1238,7 @@ export type UsuarioCountOutputType = {
   pendencias: number
   solicitacoesAnalista: number
   solicitacoesCliente: number
+  tokensSenha: number
 }
 
 export type UsuarioCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -1067,6 +1247,7 @@ export type UsuarioCountOutputTypeSelect<ExtArgs extends runtime.Types.Extension
   pendencias?: boolean | UsuarioCountOutputTypeCountPendenciasArgs
   solicitacoesAnalista?: boolean | UsuarioCountOutputTypeCountSolicitacoesAnalistaArgs
   solicitacoesCliente?: boolean | UsuarioCountOutputTypeCountSolicitacoesClienteArgs
+  tokensSenha?: boolean | UsuarioCountOutputTypeCountTokensSenhaArgs
 }
 
 /**
@@ -1114,6 +1295,13 @@ export type UsuarioCountOutputTypeCountSolicitacoesClienteArgs<ExtArgs extends r
   where?: Prisma.solicitacoesWhereInput
 }
 
+/**
+ * UsuarioCountOutputType without action
+ */
+export type UsuarioCountOutputTypeCountTokensSenhaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.TokenRedefinicaoSenhaWhereInput
+}
+
 
 export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1127,11 +1315,13 @@ export type UsuarioSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   salario?: boolean
   ativo?: boolean
   criadoEm?: boolean
+  deveTrocarSenha?: boolean
   comentarios?: boolean | Prisma.Usuario$comentariosArgs<ExtArgs>
   historicoStatus?: boolean | Prisma.Usuario$historicoStatusArgs<ExtArgs>
   pendencias?: boolean | Prisma.Usuario$pendenciasArgs<ExtArgs>
   solicitacoesAnalista?: boolean | Prisma.Usuario$solicitacoesAnalistaArgs<ExtArgs>
   solicitacoesCliente?: boolean | Prisma.Usuario$solicitacoesClienteArgs<ExtArgs>
+  tokensSenha?: boolean | Prisma.Usuario$tokensSenhaArgs<ExtArgs>
   _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["usuario"]>
 
@@ -1147,6 +1337,7 @@ export type UsuarioSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Exten
   salario?: boolean
   ativo?: boolean
   criadoEm?: boolean
+  deveTrocarSenha?: boolean
 }, ExtArgs["result"]["usuario"]>
 
 export type UsuarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
@@ -1161,6 +1352,7 @@ export type UsuarioSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Exten
   salario?: boolean
   ativo?: boolean
   criadoEm?: boolean
+  deveTrocarSenha?: boolean
 }, ExtArgs["result"]["usuario"]>
 
 export type UsuarioSelectScalar = {
@@ -1175,15 +1367,17 @@ export type UsuarioSelectScalar = {
   salario?: boolean
   ativo?: boolean
   criadoEm?: boolean
+  deveTrocarSenha?: boolean
 }
 
-export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "cpfCifrado" | "cpfHash" | "email" | "senhaHash" | "perfil" | "dataNascimento" | "salario" | "ativo" | "criadoEm", ExtArgs["result"]["usuario"]>
+export type UsuarioOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "nome" | "cpfCifrado" | "cpfHash" | "email" | "senhaHash" | "perfil" | "dataNascimento" | "salario" | "ativo" | "criadoEm" | "deveTrocarSenha", ExtArgs["result"]["usuario"]>
 export type UsuarioInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   comentarios?: boolean | Prisma.Usuario$comentariosArgs<ExtArgs>
   historicoStatus?: boolean | Prisma.Usuario$historicoStatusArgs<ExtArgs>
   pendencias?: boolean | Prisma.Usuario$pendenciasArgs<ExtArgs>
   solicitacoesAnalista?: boolean | Prisma.Usuario$solicitacoesAnalistaArgs<ExtArgs>
   solicitacoesCliente?: boolean | Prisma.Usuario$solicitacoesClienteArgs<ExtArgs>
+  tokensSenha?: boolean | Prisma.Usuario$tokensSenhaArgs<ExtArgs>
   _count?: boolean | Prisma.UsuarioCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type UsuarioIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -1197,6 +1391,7 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     pendencias: Prisma.$pendenciasPayload<ExtArgs>[]
     solicitacoesAnalista: Prisma.$solicitacoesPayload<ExtArgs>[]
     solicitacoesCliente: Prisma.$solicitacoesPayload<ExtArgs>[]
+    tokensSenha: Prisma.$TokenRedefinicaoSenhaPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1210,6 +1405,7 @@ export type $UsuarioPayload<ExtArgs extends runtime.Types.Extensions.InternalArg
     salario: runtime.Decimal | null
     ativo: boolean
     criadoEm: Date
+    deveTrocarSenha: boolean
   }, ExtArgs["result"]["usuario"]>
   composites: {}
 }
@@ -1609,6 +1805,7 @@ export interface Prisma__UsuarioClient<T, Null = never, ExtArgs extends runtime.
   pendencias<T extends Prisma.Usuario$pendenciasArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$pendenciasArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$pendenciasPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   solicitacoesAnalista<T extends Prisma.Usuario$solicitacoesAnalistaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$solicitacoesAnalistaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$solicitacoesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   solicitacoesCliente<T extends Prisma.Usuario$solicitacoesClienteArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$solicitacoesClienteArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$solicitacoesPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  tokensSenha<T extends Prisma.Usuario$tokensSenhaArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Usuario$tokensSenhaArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TokenRedefinicaoSenhaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1649,6 +1846,7 @@ export interface UsuarioFieldRefs {
   readonly salario: Prisma.FieldRef<"Usuario", 'Decimal'>
   readonly ativo: Prisma.FieldRef<"Usuario", 'Boolean'>
   readonly criadoEm: Prisma.FieldRef<"Usuario", 'DateTime'>
+  readonly deveTrocarSenha: Prisma.FieldRef<"Usuario", 'Boolean'>
 }
     
 
@@ -2159,6 +2357,30 @@ export type Usuario$solicitacoesClienteArgs<ExtArgs extends runtime.Types.Extens
   take?: number
   skip?: number
   distinct?: Prisma.SolicitacoesScalarFieldEnum | Prisma.SolicitacoesScalarFieldEnum[]
+}
+
+/**
+ * Usuario.tokensSenha
+ */
+export type Usuario$tokensSenhaArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the TokenRedefinicaoSenha
+   */
+  select?: Prisma.TokenRedefinicaoSenhaSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the TokenRedefinicaoSenha
+   */
+  omit?: Prisma.TokenRedefinicaoSenhaOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.TokenRedefinicaoSenhaInclude<ExtArgs> | null
+  where?: Prisma.TokenRedefinicaoSenhaWhereInput
+  orderBy?: Prisma.TokenRedefinicaoSenhaOrderByWithRelationInput | Prisma.TokenRedefinicaoSenhaOrderByWithRelationInput[]
+  cursor?: Prisma.TokenRedefinicaoSenhaWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.TokenRedefinicaoSenhaScalarFieldEnum | Prisma.TokenRedefinicaoSenhaScalarFieldEnum[]
 }
 
 /**

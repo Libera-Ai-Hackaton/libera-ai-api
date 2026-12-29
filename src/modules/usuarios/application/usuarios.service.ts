@@ -17,12 +17,15 @@ import type {
   CriarAnalistaDto,
   CriarClienteDto,
 } from '../presentation/dto/usuario.dto.js';
+import { gerarSenhaTemporaria } from '../../auth/application/senha-temporaria.js';
+import { EmailService } from '../../email/application/email.service.js';
 
 @Injectable()
 export class UsuariosService {
   constructor(
     private readonly prisma: PrismaService,
     private readonly cripto: CpfCriptoService,
+    private readonly emailService: EmailService,
   ) { }
 
   async criarCliente({ senha, cpf, dataNascimento, ...dados }: CriarClienteDto) {
@@ -53,7 +56,7 @@ export class UsuariosService {
       return this.apresentar(usuario);
     }
 
-    return this.criar({
+    const novo = await this.criar({
       ...dados,
       perfil: Perfil.CLIENT,
       senhaHash: await hash(senha),
@@ -61,14 +64,23 @@ export class UsuariosService {
       cpfHash,
       dataNascimento: nascimento,
     });
+
+    void this.emailService.enviarBoasVindas(dados.email, dados.nome);
+    return novo;
   }
 
-  async criarAnalista({ senha, ...dados }: CriarAnalistaDto) {
-    return this.criar({
-      ...dados,
-      perfil: Perfil.ANALYST,
+  async criarAnalista(dto: CriarAnalistaDto) {
+    const senha = gerarSenhaTemporaria();
+
+    const analista = await this.criar({
+      ...dto,
+      perfil: 'ANALYST',
       senhaHash: await hash(senha),
+      deveTrocarSenha: true,
     });
+
+    void this.emailService.enviarSenhaTemporaria(analista.email, analista.nome, senha);
+    return analista;
   }
 
   async listar(perfil: Perfil) {

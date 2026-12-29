@@ -405,7 +405,8 @@ export const ModelName = {
   propostas: 'propostas',
   solicitacoes: 'solicitacoes',
   tipos_pendencia: 'tipos_pendencia',
-  Usuario: 'Usuario'
+  Usuario: 'Usuario',
+  TokenRedefinicaoSenha: 'TokenRedefinicaoSenha'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -421,7 +422,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "comentarios" | "documentos" | "historico_status" | "modalidades" | "pendencias" | "propostas" | "solicitacoes" | "tipos_pendencia" | "usuario"
+    modelProps: "comentarios" | "documentos" | "historico_status" | "modalidades" | "pendencias" | "propostas" | "solicitacoes" | "tipos_pendencia" | "usuario" | "tokenRedefinicaoSenha"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1091,6 +1092,80 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    TokenRedefinicaoSenha: {
+      payload: Prisma.$TokenRedefinicaoSenhaPayload<ExtArgs>
+      fields: Prisma.TokenRedefinicaoSenhaFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.TokenRedefinicaoSenhaFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TokenRedefinicaoSenhaPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.TokenRedefinicaoSenhaFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TokenRedefinicaoSenhaPayload>
+        }
+        findFirst: {
+          args: Prisma.TokenRedefinicaoSenhaFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TokenRedefinicaoSenhaPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.TokenRedefinicaoSenhaFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TokenRedefinicaoSenhaPayload>
+        }
+        findMany: {
+          args: Prisma.TokenRedefinicaoSenhaFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TokenRedefinicaoSenhaPayload>[]
+        }
+        create: {
+          args: Prisma.TokenRedefinicaoSenhaCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TokenRedefinicaoSenhaPayload>
+        }
+        createMany: {
+          args: Prisma.TokenRedefinicaoSenhaCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.TokenRedefinicaoSenhaCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TokenRedefinicaoSenhaPayload>[]
+        }
+        delete: {
+          args: Prisma.TokenRedefinicaoSenhaDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TokenRedefinicaoSenhaPayload>
+        }
+        update: {
+          args: Prisma.TokenRedefinicaoSenhaUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TokenRedefinicaoSenhaPayload>
+        }
+        deleteMany: {
+          args: Prisma.TokenRedefinicaoSenhaDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.TokenRedefinicaoSenhaUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.TokenRedefinicaoSenhaUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TokenRedefinicaoSenhaPayload>[]
+        }
+        upsert: {
+          args: Prisma.TokenRedefinicaoSenhaUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$TokenRedefinicaoSenhaPayload>
+        }
+        aggregate: {
+          args: Prisma.TokenRedefinicaoSenhaAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateTokenRedefinicaoSenha>
+        }
+        groupBy: {
+          args: Prisma.TokenRedefinicaoSenhaGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TokenRedefinicaoSenhaGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.TokenRedefinicaoSenhaCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.TokenRedefinicaoSenhaCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1250,10 +1325,21 @@ export const UsuarioScalarFieldEnum = {
   dataNascimento: 'dataNascimento',
   salario: 'salario',
   ativo: 'ativo',
-  criadoEm: 'criadoEm'
+  criadoEm: 'criadoEm',
+  deveTrocarSenha: 'deveTrocarSenha'
 } as const
 
 export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeof UsuarioScalarFieldEnum]
+
+
+export const TokenRedefinicaoSenhaScalarFieldEnum = {
+  id: 'id',
+  usuarioId: 'usuarioId',
+  tokenHash: 'tokenHash',
+  expiraEm: 'expiraEm'
+} as const
+
+export type TokenRedefinicaoSenhaScalarFieldEnum = (typeof TokenRedefinicaoSenhaScalarFieldEnum)[keyof typeof TokenRedefinicaoSenhaScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1522,6 +1608,7 @@ export type GlobalOmitConfig = {
   solicitacoes?: Prisma.solicitacoesOmit
   tipos_pendencia?: Prisma.tipos_pendenciaOmit
   usuario?: Prisma.UsuarioOmit
+  tokenRedefinicaoSenha?: Prisma.TokenRedefinicaoSenhaOmit
 }
 
 /* Types for Logging */

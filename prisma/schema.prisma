@@ -157,5 +157,18 @@ model Usuario {
   solicitacoesAnalista solicitacoes[] @relation("solicitacoes_analista_idTousuarios")
   solicitacoesCliente  solicitacoes[] @relation("solicitacoes_cliente_idTousuarios")
 
+  deveTrocarSenha Boolean @default(false) @map("deve_trocar_senha")
+  tokensSenha     TokenRedefinicaoSenha[]
+
   @@map("usuarios")
+}
+
+model TokenRedefinicaoSenha {
+  id        String   @id @default(uuid()) @db.Uuid
+  usuarioId String   @map("usuario_id") @db.Uuid
+  tokenHash String   @unique @map("token_hash") @db.VarChar(64)
+  expiraEm  DateTime @map("expira_em") @db.Timestamptz
+  usuario   Usuario  @relation(fields: [usuarioId], references: [id])
+
+  @@map("tokens_redefinicao_senha")
 }

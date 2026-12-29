@@ -5,7 +5,6 @@ import { IsEmail, IsISO8601, IsNotEmpty, IsString, Matches, MaxLength, MinLength
 const aparar = ({ value }: { value: unknown }) => (typeof value === 'string' ? value.trim() : value);
 const minusculo = ({ value }: { value: unknown }) =>
   typeof value === 'string' ? value.trim().toLowerCase() : value;
-// Campo opcional: pode ser omitido, mas não aceita null
 const Opcional = () => ValidateIf((_, value) => value !== undefined);
 
 export class CriarAnalistaDto {
@@ -20,15 +19,15 @@ export class CriarAnalistaDto {
   @Transform(minusculo)
   @IsEmail()
   email: string;
-
-  @ApiProperty({ minLength: 8 })
-  @IsString()
-  @MinLength(8)
-  @MaxLength(72)
-  senha: string;
 }
 
 export class CriarClienteDto extends CriarAnalistaDto {
+  @ApiProperty({ example: 'senha1234', minLength: 8 })
+  @IsString()
+  @MinLength(8)
+  @MaxLength(128)
+  senha: string;
+
   @ApiProperty({ example: '529.982.247-25' })
   @IsString()
   @Matches(/^(\d{11}|\d{3}\.\d{3}\.\d{3}-\d{2})$/)

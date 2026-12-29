@@ -59,7 +59,8 @@ export const ModelName = {
   propostas: 'propostas',
   solicitacoes: 'solicitacoes',
   tipos_pendencia: 'tipos_pendencia',
-  Usuario: 'Usuario'
+  Usuario: 'Usuario',
+  TokenRedefinicaoSenha: 'TokenRedefinicaoSenha'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -198,10 +199,21 @@ export const UsuarioScalarFieldEnum = {
   dataNascimento: 'dataNascimento',
   salario: 'salario',
   ativo: 'ativo',
-  criadoEm: 'criadoEm'
+  criadoEm: 'criadoEm',
+  deveTrocarSenha: 'deveTrocarSenha'
 } as const
 
 export type UsuarioScalarFieldEnum = (typeof UsuarioScalarFieldEnum)[keyof typeof UsuarioScalarFieldEnum]
+
+
+export const TokenRedefinicaoSenhaScalarFieldEnum = {
+  id: 'id',
+  usuarioId: 'usuarioId',
+  tokenHash: 'tokenHash',
+  expiraEm: 'expiraEm'
+} as const
+
+export type TokenRedefinicaoSenhaScalarFieldEnum = (typeof TokenRedefinicaoSenhaScalarFieldEnum)[keyof typeof TokenRedefinicaoSenhaScalarFieldEnum]
 
 
 export const SortOrder = {
