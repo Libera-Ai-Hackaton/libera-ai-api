@@ -84,3 +84,8 @@ export type tipos_pendencia = Prisma.tipos_pendenciaModel
  * Usuários do sistema
  */
 export type Usuario = Prisma.UsuarioModel
+/**
+ * Model TokenRedefinicaoSenha
+ * 
+ */
+export type TokenRedefinicaoSenha = Prisma.TokenRedefinicaoSenhaModel

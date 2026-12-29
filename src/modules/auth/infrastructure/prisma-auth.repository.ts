@@ -19,6 +19,7 @@ export class PrismaAuthRepository extends AuthRepository {
         senhaHash: true,
         perfil: true,
         ativo: true,
+        deveTrocarSenha: true,
       },
     });
     if (!usuario) return null;
@@ -30,6 +31,7 @@ export class PrismaAuthRepository extends AuthRepository {
       senhaHash: usuario.senhaHash,
       perfil: usuario.perfil as Perfil,
       ativo: usuario.ativo,
+      deveTrocarSenha: usuario.deveTrocarSenha,
     };
   }
 
