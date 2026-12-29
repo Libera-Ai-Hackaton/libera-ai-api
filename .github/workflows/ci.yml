@@ -25,12 +25,20 @@ jobs:
           --health-retries 5
 
     env:
-      # Banco temporário, existe só durante a execução
       DB_USER: postgres
       DB_PASSWORD: postgres
       DB_NAME: libera_ai_test
       DATABASE_URL: postgresql://postgres:postgres@localhost:5432/libera_ai_test
       DATABASE_URL_TEST: postgresql://postgres:postgres@localhost:5432/libera_ai_test
+      CPF_ENCRYPTION_KEY: JOa3oplvTjuckw9dJcTeYloXU3uUsSX8vAF1uFGTSno=
+      CPF_HMAC_KEY: 19xmxEXBMWWQR613uDLkt6+IxoXo6Ahy4o52a0ioh/E=
+      JWT_SECRET: 6s9e4HxGHkBPIhXohufyCqyNR19dtFY8WvaUsmhibIweexie
+      SMTP_HOST: smtp.gmail.com
+      SMTP_PORT: 465
+      SMTP_USER: tallyon26@gmail.com
+      SMTP_PASS: lfprfgcdkkmcahpu
+      SMTP_FROM: Libera Aí <liberaai.projeto@gmail.com>
+      APP_URL: https://www.youtube.com/watch?v=jiC-FwD3KwY&list=RDjiC-FwD3KwY&start_radio=1
 
     steps:
       - uses: actions/checkout@v4
