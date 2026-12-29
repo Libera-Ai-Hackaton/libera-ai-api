@@ -2,7 +2,9 @@ import { Body, Controller, HttpCode, Post } from '@nestjs/common';
 import { SenhaService } from '../application/senha.service';
 import { EsqueciSenhaDto, RedefinirSenhaDto, TrocarSenhaDto } from './dto/senha.dto';
 import { Public } from './decorators/public.decorator';
+import { ApiTags } from '@nestjs/swagger';
 
+@ApiTags('senha')
 @Controller('auth')
 export class SenhaController {
   constructor(private readonly senhas: SenhaService) {}

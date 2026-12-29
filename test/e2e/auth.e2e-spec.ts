@@ -5,7 +5,6 @@ import { Roles } from '../../src/modules/auth/presentation/decorators/roles.deco
 import { PrismaService } from '../../src/shared/infrastructure/prisma/prisma.service.js';
 import { createTestApp } from '../support/create-test-app.js';
 
-// Rota que existe só no teste, para validar o controle por perfil.
 @Controller('teste-perfil')
 class PerfilController {
   @Roles('ADMIN')
