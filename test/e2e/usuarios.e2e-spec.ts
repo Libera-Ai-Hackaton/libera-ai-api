@@ -55,7 +55,12 @@ describe('API (e2e)', () => {
     { rota: '/clientes', extra: { cpf: CPF, salario: '3500.50' } },
     { rota: '/analistas', extra: {} },
   ])('$rota', ({ rota, extra }) => {
-    const dados = { nome: 'Maria', email: `maria${DOMINIO}`, senha: 'senha1234', ...extra };
+    const dados = {
+      nome: 'Maria',
+      email: `maria${DOMINIO}`,
+      ...(rota === '/clientes' ? { senha: 'senha1234' } : {}),
+      ...extra,
+    };
     const criar = async () => (await http().post(rota).send(dados).expect(201)).body;
 
     it('POST cria e não devolve a senha', async () => {
