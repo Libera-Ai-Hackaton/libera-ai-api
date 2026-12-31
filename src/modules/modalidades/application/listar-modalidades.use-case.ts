@@ -1,11 +1,12 @@
 import { Injectable } from '@nestjs/common';
-import { ModalidadeRepository } from '../domain/modalidade.repository.js';
+import type { Modalidade } from '../domain/modalidade';
+import { ModalidadeRepository } from '../domain/modalidade.repository';
 
 @Injectable()
 export class ListarModalidadesUseCase {
-  constructor(private readonly modalidades: ModalidadeRepository) {}
+  constructor(private readonly repository: ModalidadeRepository) {}
 
-  executar() {
-    return this.modalidades.listar();
+  execute(nome?: string): Promise<Modalidade[]> {
+    return this.repository.listar(nome?.trim() || undefined);
   }
 }
